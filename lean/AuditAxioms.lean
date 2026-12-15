@@ -1,0 +1,19 @@
+import HadamardCoreTN4
+
+#print axioms HadamardCoreTN4.dblock_nonneg_lw
+#print axioms HadamardCoreTN4.hadamard_diag_ge_det_lw
+#print axioms HadamardCoreTN4.hadamard_core_3x3_nonneg
+#print axioms HadamardCoreTN4.master_identity_4x4
+#print axioms HadamardCoreTN4.hadamard_core_4x4_nonneg
+#print axioms HadamardCoreTN4.oppenheim_tn4
+#print axioms HadamardCoreTN4.redundancy_T1_poly
+#print axioms HadamardCoreTN4.redundancy_Vcol_poly
+#print axioms HadamardCoreTN4.redundancy_Vrow_poly
+#print axioms HadamardCoreTN4.T8_all_tn4
+#print axioms HadamardCoreTN4.eight_witnesses_irredundant
+#print axioms HadamardCoreTN4.coverage_32_submatrices
+#print axioms HadamardCoreTN4.gaussian_T4_factorization
+#print axioms HadamardCoreTN4.gaussian_T2_factorization
+#print axioms HadamardCoreTN4.rstar_lower_bracket
+#print axioms HadamardCoreTN4.rstar_upper_bracket
+#print axioms HadamardCoreTN4.fT2_pos_at_467_over_1000

@@ -1,0 +1,11 @@
+name = "hadamard_core_tn4"
+version = "0.1.0"
+defaultTargets = ["HadamardCoreTN4", "AuditAxioms"]
+
+[[lean_lib]]
+name = "HadamardCoreTN4"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -1,0 +1,96 @@
+name: Verification Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install sympy mpmath pytest
+      - name: Layer 1 - Zero-float exact symbolic verification
+        run: python verify/verify_zero_float.py
+      - name: Layer 2 - 50-digit high-precision cross-check
+        run: python verify/hp_check.py
+      - name: Layer 3 - Adversarial pytest suite
+        run: pytest -W error -v
+
+  lean4-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4 formalization (-DwarningAsError=true)
+        working-directory: lean
+        run: lake build
+      - name: Audit zero sorry/admit/native_decide and axioms <= {propext, Quot.sound}
+        working-directory: lean
+        run: |
+          python3 - <<'EOF'
+          import re, subprocess
+          from pathlib import Path
+
+          for fn in ["HadamardCoreTN4.lean", "AuditAxioms.lean"]:
+              src = Path(fn).read_text(encoding="utf-8")
+              # Strip block and line comments before scanning code tokens
+              no_block = re.sub(r"/-.*?-/", "", src, flags=re.S)
+              no_line = re.sub(r"--[^\n]*", "", no_block)
+              for kw in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\baxiom\b"]:
+                  assert not re.search(kw, no_line), f"Forbidden token {kw} found in {fn}"
+
+          res = subprocess.run(
+              ["lake", "env", "lean", "-DwarningAsError=true", "AuditAxioms.lean"],
+              capture_output=True, text=True, check=True
+          )
+          out = res.stdout
+          print(out)
+          allowed = {"propext", "Quot.sound"}
+          count = 0
+          for line in out.splitlines():
+              m = re.match(r"^'([^']+)' depends on axioms: \[(.*)\]$", line.strip())
+              if m:
+                  count += 1
+                  axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+                  assert axs <= allowed, f"Disallowed axioms on {m.group(1)}: {axs}"
+              elif "does not depend on any axioms" in line:
+                  count += 1
+          assert count == 17, f"Expected 17 audited theorems, got {count}"
+          print(f"LEAN4_AXIOM_AUDIT_PASS: {count}/17 theorems strictly <= {sorted(allowed)}")
+          EOF
+
+  latex-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+      - name: Build paper/main.pdf and audit 0 warnings / 0 boxes / style
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          python3 - <<'EOF'
+          import re
+          from pathlib import Path
+          tex = Path("main.tex").read_text(encoding="utf-8")
+          assert "Lluis Eriksson" in tex
+          assert "\u00ed" not in tex and r"\'i" not in tex
+          assert "--" not in tex and "\u2014" not in tex and "\u2013" not in tex
+          log = Path("main.log").read_text(encoding="latin1")
+          bad = [ln for ln in log.splitlines() if re.search(r"Warning|Overfull|Underfull|Undefined|Error", ln)]
+          assert not bad, f"LaTeX log issues: {bad}"
+          print("LATEX_AUDIT_PASS: 0 warnings, 0 overfull/underfull, style clean")
+          EOF
