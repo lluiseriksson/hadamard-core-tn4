@@ -30,9 +30,9 @@
 \maketitle
 
 \begin{abstract}
-The Hadamard core $\CTN_{m,n}$ of the totally nonnegative matrices $\TN_{m,n}$ consists of all $A \in \TN_{m,n}$ such that the entrywise Hadamard product $A \circ B$ lies in $\TN_{m,n}$ for every $B \in \TN_{m,n}$. Introduced by Crans, Fallat, and Johnson (\emph{Linear Algebra Appl.} 328, 2001), $\CTN_{m,n}$ was completely characterized for $\min\{m,n\} < 4$, while the $4 \times 4$ case was left open as Conjecture 6.1 (reaffirmed in Fallat and Johnson, \emph{Totally Nonnegative Matrices}, 2011, Section 8.2), proposing a finite $\{0,1\}$-TN test-matrix characterization via six matrices and their transposes. Only the special case where $A$ contains a zero on its tridiagonal part was subsequently settled by Dwelle (2007).
+The Hadamard core $\CTN_{m,n}$ of the totally nonnegative matrices $\TN_{m,n}$ consists of all $A \in \TN_{m,n}$ such that the entrywise Hadamard product $A \circ B$ lies in $\TN_{m,n}$ for every $B \in \TN_{m,n}$. Introduced by Crans, Fallat, and Johnson (\emph{Linear Algebra Appl.} 328, 2001), $\CTN_{m,n}$ was completely characterized for $\min\{m,n\} < 4$, while the $4 \times 4$ case was left open in Section 6 (Conjecture 6.1; see also Fallat and Johnson, \emph{Totally Nonnegative Matrices}, 2011, Section 8.2), asking for a finite $\{0,1\}$-TN test-matrix characterization via six matrices and their transposes. To our knowledge, only the special case in which $A$ contains a zero on its tridiagonal part was previously settled by Dwelle (2007).
 
-We completely resolve the $4 \times 4$ (and hence all $\min\{m,n\}=4$) Hadamard core problem and sharpen the conjectured twelve-matrix test family to its exact global minimum of eight matrices. Specifically, we prove that $A \in \TN_{4,4}$ lies in $\CTN_{4,4}$ if and only if $A \circ T \in \TN_{4,4}$ for all $T$ in the eight-matrix set $\mathcal{T}_8 = \{T_1, T_1^\top, T_2, T_2^\top, T_3, T_3^\top, T_4, T_4^\top\}$ of explicit $\{0,1\}$-TN matrices, equivalently if and only if every $3 \times 3$ submatrix of $A$ lies in $\CTN_{3,3}$ and $\det(A \circ T_2), \det(A \circ T_2^\top), \det(A \circ T_4), \det(A \circ T_4^\top) \ge 0$. The proof combines Whitney density, explicit elementary bidiagonal factorization $B = L(\ell) D(d) U(u)$, a 170-monomial exact integer master identity expressing every coefficient of $\det(A \circ B)$ as a nonnegative integer combination (weights in $\{1,2,4\}$) of 25 nonnegative generators, and the disjoint-block compound inequality $\det A[1,2|1,2]\det A[3,4|3,4] \ge \det A[1,2|3,4]\det A[3,4|1,2]$. We prove by an elementary pigeonhole argument on eight explicit $\{0,1,2,3\}$-integer witnesses that no subset of $\{0,1\}\text{-}\TN_{4,4}$ of cardinality at most $7$ characterizes $\CTN_{4,4}$, that $\mathcal{T}_8$ is the unique minimum-cardinality cover among the twelve inclusion-maximal coverage classes in $\{0,1\}\text{-}\TN_{4,4}$, and that the remaining two transpose pairs are redundant via one-line determinantal identities. As applications, we deduce the sharp Oppenheim-type determinant bound $\det(A \circ B) \ge (\prod_{i=1}^4 a_{ii})\det(B)$ for all $A \in \CTN_{4,4}$ and $B \in \TN_{4,4}$, show that the reverse Oppenheim inequality fails in general, and determine the exact threshold $r_* \approx 0.682328$ (the unique real root of $r^3 + r - 1 = 0$) for membership of the $4 \times 4$ Gaussian totally positive kernel $(r^{(i-j)^2})_{i,j=1}^4$ in $\CTN_{4,4}$. All algebraic master identities and combinatorial certificates are verified both by exact zero-float symbolic arithmetic and by an \texttt{Init}-only Lean 4.36.0 formalization over arbitrary ordered commutative rings.
+We completely resolve the $4 \times 4$ (and hence all $\min\{m,n\}=4$) finite $\{0,1\}$-TN test-matrix problem and determine the exact minimum test-set cardinality to be eight. Specifically, we prove that $A \in \TN_{4,4}$ lies in $\CTN_{4,4}$ if and only if $A \circ T \in \TN_{4,4}$ for all $T$ in the eight-matrix set $\mathcal{T}_8 = \{T_1, T_1^\top, T_2, T_2^\top, T_3, T_3^\top, T_4, T_4^\top\}$ of explicit $\{0,1\}$-TN matrices, equivalently if and only if every $3 \times 3$ submatrix of $A$ lies in $\CTN_{3,3}$ and $\det(A \circ T_2), \det(A \circ T_2^\top), \det(A \circ T_4), \det(A \circ T_4^\top) \ge 0$. The proof combines Whitney density, explicit elementary bidiagonal factorization $B = L(\ell) D(d) U(u)$, a 170-monomial exact integer master identity (printed in full in Table~\ref{tab:45} and Appendix~\ref{app:monomials}) expressing every coefficient of $\det(A \circ B)$ as a nonnegative integer combination (weights in $\{1,2,4\}$) of 25 nonnegative generators, and the disjoint-block compound inequality $\det A[1,2|1,2]\det A[3,4|3,4] \ge \det A[1,2|3,4]\det A[3,4|1,2]$. By an elementary pigeonhole argument on eight explicit $\{0,1,2,3\}$-integer witnesses, we prove that every characterizing subset $\mathcal{S} \subseteq \{0,1\}\text{-}\TN_{4,4}$ satisfies $|\mathcal{S}| \ge 8$. We further classify all $81 = 9 \times 9$ minimum-cardinality (size-$8$) characterizing subsets across all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$: every one necessarily contains $\{T_1, T_1^\top, T_2, T_2^\top, T_4, T_4^\top\}$, and $\mathcal{T}_8$ is the unique entrywise-maximal (and unique coverage-maximal) minimal test set among them, while the remaining two coverage-maximal transpose pairs are redundant via one-line determinantal identities. As applications, we extend Oppenheim's determinant inequality to $\det(A \circ B) \ge (\prod_{i=1}^4 a_{ii})\det(B) \ge \det(A)\det(B)$ for all $A \in \CTN_{4,4}$ and $B \in \TN_{4,4}$, show sharply why the reverse Oppenheim inequality fails unless $B \in \CTN_{4,4}$, and determine the exact threshold $r_* \approx 0.682328$ (the unique real root of $r^3 + r - 1 = 0$) for membership of the $4 \times 4$ Gaussian totally positive kernel $(r^{(i-j)^2})_{i,j=1}^4$ in $\CTN_{4,4}$. All algebraic master identities and combinatorial certificates are verified both by exact zero-float symbolic arithmetic and by an \texttt{Init}-only Lean 4.36.0 formalization over arbitrary ordered commutative rings.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -54,7 +54,7 @@ W_3^\top = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix},
 \end{equation}
 and consequently $A \in \TN_{m,n}$ with $\min\{m,n\}=3$ belongs to $\CTN_{m,n}$ if and only if every $3 \times 3$ submatrix of $A$ lies in $\CTN_{3,3}$.
 
-In Section 6 of \cite{CFJ2001} (and again in Section 8.2 of the monograph \cite{FJ2011}), Crans, Fallat, and Johnson turned to the $4 \times 4$ case and formulated Conjecture 6.1, proposing that $A \in \TN_{4,4}$ belongs to $\CTN_{4,4}$ if and only if $A \circ V_i \in \TN_{4,4}$ and $A \circ V_i^\top \in \TN_{4,4}$ for six $\{0,1\}$-TN test matrices $V_1, \dots, V_6$ (twelve test matrices in total), noting that they were unable to identify the determinantal inequalities relating these Hadamard products to each other and to $A$. In her doctoral dissertation \cite{Dwelle2007}, Dwelle proved that the conjectured $4 \times 4$ test holds whenever $A$ has a zero entry on its tridiagonal part. The general $4 \times 4$ characterization remained open.
+In Section 6 of \cite{CFJ2001} (see also Section 8.2 of the monograph \cite{FJ2011}), Crans, Fallat, and Johnson turned to the $4 \times 4$ case and formulated Conjecture 6.1, proposing that $A \in \TN_{4,4}$ belongs to $\CTN_{4,4}$ if and only if $A \circ V_i \in \TN_{4,4}$ and $A \circ V_i^\top \in \TN_{4,4}$ for six $\{0,1\}$-TN test matrices $V_1, \dots, V_6$ (twelve test matrices in total), noting that they were unable to identify the determinantal inequalities relating these Hadamard products to each other and to $A$. In her doctoral dissertation \cite{Dwelle2007}, Dwelle proved that the $4 \times 4$ conjecture holds whenever $A$ has a zero entry on its tridiagonal part. To our knowledge, no complete characterization of $\CTN_{4,4}$ has appeared since \cite{FJ2011}.
 
 To state our results, we introduce the four $\{0,1\}$-TN matrices
 \begin{equation}\label{eq:T1-T4}
@@ -72,7 +72,7 @@ We also record the two additional two-zero $\{0,1\}$-TN matrices and their trans
 V_{\mathrm{col}} := \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & 1 & 1 \end{pmatrix}, \qquad
 V_{\mathrm{row}} := \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 \end{pmatrix},
 \end{equation}
-which together with $\mathcal{T}_8$ form the exact six-pair (twelve-matrix) family of inclusion-maximal coverage classes in $\{0,1\}\text{-}\TN_{4,4}$ (see Theorem~\ref{thm:minimality}(b) and Section~\ref{sec:minimality}).
+which together with $\mathcal{T}_8$ form the exact six-pair family $\mathcal{M}_{12} := \mathcal{T}_8 \cup \{V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$ of twelve inclusion-maximal coverage classes in $\{0,1\}\text{-}\TN_{4,4}$ (see Theorem~\ref{thm:minimality}(c) and Section~\ref{sec:minimality}).
 
 Throughout this paper, for index subsets $\alpha, \beta \subseteq \{1,\dots,n\}$ listed in increasing order, $A[\alpha|\beta]$ denotes the submatrix of $A$ on rows $\alpha$ and columns $\beta$ (we often omit braces inside brackets, writing e.g.\ $A[1,2|3,4]$ for $A[\{1,2\}|\{3,4\}]$, and set $\hat\imath := \{1,2,3,4\} \setminus \{i\}$). When $|\alpha|=|\beta|=2$ we abbreviate $M_{\alpha,\beta} := \det A[\alpha|\beta]$ (writing e.g.\ $M_{12,34} = \det A[1,2|3,4]$), and when $|\alpha|=|\beta|=3$ we write $\Delta_{\alpha,\beta} := \det A[\alpha|\beta]$, $\Delta_{\alpha,\beta}^{\circ W_3} := \det(A[\alpha|\beta] \circ W_3)$, and $\Delta_{\alpha,\beta}^{\circ W_3^\top} := \det(A[\alpha|\beta] \circ W_3^\top)$.
 
@@ -90,13 +90,14 @@ Let $A \in \TN_{4,4}$. The following four conditions are equivalent:
 Moreover, for arbitrary $m, n \ge 4$ with $\min\{m,n\} = 4$, a matrix $A \in \TN_{m,n}$ belongs to $\CTN_{m,n}$ if and only if every $4 \times 4$ submatrix of $A$ satisfies condition~(iii) (equivalently, condition~(iv)).
 \end{theorem}
 
-Theorem~\ref{thm:main} resolves the open finite $\{0,1\}$-test-matrix problem for $\CTN_{4,4}$ affirmatively: testing against all $\{0,1\}$-TN matrices (and against any superset of $\mathcal{T}_8$, including the twelve-matrix six-pair family $\mathcal{T}_8 \cup \{V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$) characterizes $\CTN_{4,4}$, while only four transpose pairs (eight matrices) are actually required. Our second main theorem shows that eight is the exact global minimum across all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$.
+Theorem~\ref{thm:main} resolves the finite $\{0,1\}$-TN test-matrix problem for $\CTN_{4,4}$ affirmatively: testing against all $\{0,1\}\text{-}\TN_{4,4}$ matrices (or against any superset of $\mathcal{T}_8$, such as the canonical six-pair maximal-coverage family $\mathcal{M}_{12}$) characterizes $\CTN_{4,4}$, while only four transpose pairs (eight matrices) are required. (We note transparently that we did not transcribe the printed enumeration of $V_1,\dots,V_6$ from \cite{CFJ2001}; by Theorems~\ref{thm:main} and~\ref{thm:minimality}, any six-pair $\{0,1\}$-TN family $\{V_i, V_i^\top\}_{i=1}^6$ characterizes $\CTN_{4,4}$ if and only if it covers all $32$ three-by-three test patterns, includes the unique $w_7/w_8$ detectors $T_4, T_4^\top$, and enforces $\det(A \circ T_2), \det(A \circ T_2^\top) \ge 0$, as $\mathcal{M}_{12}$ does.) Our second main theorem shows that eight is the exact global minimum across all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$ and completely classifies all minimum-cardinality test sets.
 
-\begin{theorem}[Global Minimality, Irredundancy, and Uniqueness]\label{thm:minimality}
+\begin{theorem}[Global Minimality, Complete Classification of Size-$8$ Test Sets, and Redundancy]\label{thm:minimality}
 \leavevmode
 \begin{enumerate}
 \item[(a)] Every subset $\mathcal{S} \subseteq \{0,1\}\text{-}\TN_{4,4}$ satisfying $(A \in \TN_{4,4} \text{ and } A \circ W \in \TN_{4,4}\ \forall W \in \mathcal{S}) \implies A \in \CTN_{4,4}$ must have cardinality $|\mathcal{S}| \ge 8$. Specifically, there exist eight explicit integer matrices $w_1, \dots, w_8 \in \TN_{4,4} \setminus \CTN_{4,4}$ with entries in $\{0,1,2,3\}$ such that no single matrix $W \in \{0,1\}\text{-}\TN_{4,4}$ violates $w_k \circ W \in \TN_{4,4}$ for two distinct indices $k$. In particular, every matrix in $\mathcal{T}_8$ is strictly irredundant. Furthermore, $T_4$ (respectively $T_4^\top$) is the unique matrix among all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$ that detects $w_7$ (respectively $w_8$), with $\det(w_7 \circ T_4) = \det(w_8 \circ T_4^\top) = -2$.
-\item[(b)] For each $W \in \{0,1\}\text{-}\TN_{4,4}$, define its $34$-bit coverage signature $\sigma(W)$ consisting of the subset of the $32$ three-by-three test patterns $\{(\alpha,\beta,W_3), (\alpha,\beta,W_3^\top)\}$ realized as $W[\alpha|\beta]$, together with the two indicators for $w_7 \circ W \notin \TN_{4,4}$ and $w_8 \circ W \notin \TN_{4,4}$. Among all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$, there are exactly twelve inclusion-maximal (non-dominated) coverage signatures, each realized by a unique matrix, namely the six transpose pairs $\mathcal{T}_8 \cup \{V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$. Among these twelve coverage-maximal matrices, $\mathcal{T}_8$ is the unique test set of cardinality $8$. Moreover, for every $4 \times 4$ matrix $A$,
+\item[(b)] For each $W \in \{0,1\}\text{-}\TN_{4,4}$, define its $34$-bit necessary coverage signature $\sigma(W)$ consisting of the subset of the $32$ three-by-three test patterns $\{(\alpha,\beta,W_3), (\alpha,\beta,W_3^\top)\}$ realized as $W[\alpha|\beta]$, together with the two indicators for $w_7 \circ W \notin \TN_{4,4}$ and $w_8 \circ W \notin \TN_{4,4}$. Across all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$, there are exactly $81 = 9 \times 9$ subsets $\mathcal{S}$ of cardinality $8$ covering all $34$ bits of $\sigma$; every one necessarily contains the six exact matrices $\{T_1, T_1^\top, T_2, T_2^\top, T_4, T_4^\top\}$ (hence automatically enforces \eqref{eq:four-dets} and is therefore a complete characterizing test set by Theorem~\ref{thm:main}), together with one matrix from the $9$-element family $\mathcal{C}_3$ of catchers of $w_3$ (all entrywise $\le T_3$) and one from $\mathcal{C}_3^\top$ (all entrywise $\le T_3^\top$).
+\item[(c)] Among all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$, there are exactly twelve inclusion-maximal (non-dominated) coverage signatures $\sigma(W)$, each realized by a unique matrix, namely $\mathcal{M}_{12} = \mathcal{T}_8 \cup \{V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$. Among these twelve coverage-maximal matrices (and equivalently as the unique entrywise-maximal choice among the $81$ global size-$8$ test sets), $\mathcal{T}_8$ is unique. Moreover, for every $4 \times 4$ matrix $A$,
 \begin{align}
 \det(A \circ T_1) &= \det(A) + a_{41} \Delta_{123,234}, \label{eq:red-T1}\\
 \det(A \circ V_{\mathrm{col}}) &= \det(A \circ T_2) + a_{42} \Delta_{123,134}^{\circ W_3^\top}, \label{eq:red-Vcol}\\
@@ -106,7 +107,7 @@ Theorem~\ref{thm:main} resolves the open finite $\{0,1\}$-test-matrix problem fo
 \end{enumerate}
 \end{theorem}
 
-Finally, the exact polynomial identity underlying Theorem~\ref{thm:main} yields a sharp Oppenheim-type determinant inequality for $\CTN_{4,4}$ and completely determines the Hadamard core threshold for the classical Gaussian totally positive kernel.
+Finally, the exact polynomial identity underlying Theorem~\ref{thm:main} extends Oppenheim's determinant inequality to the full $4 \times 4$ Hadamard core and completely determines the Hadamard core threshold for the classical Gaussian totally positive kernel. Recall that Oppenheim's classical inequality $\det(A \circ B) \ge (\prod a_{ii})\det(B)$ holds for positive semidefinite matrices and fails for general $\TN_{n,n}$ matrices; Markham \cite{Markham1970} established it for tridiagonal TN matrices (a strict subset of $\CTN_{n,n}$; see also \cite{GarloffWagner1996,CFJ2001,FJ2011}). Theorem~\ref{thm:oppenheim-gauss} extends the bound to all $A \in \CTN_{4,4}$ paired with arbitrary $B \in \TN_{4,4}$ and pinpoints why the reverse bound fails when $B \notin \CTN_{4,4}$.
 
 \begin{theorem}[Oppenheim Bound and Exact Gaussian Kernel Threshold]\label{thm:oppenheim-gauss}
 \leavevmode
@@ -123,11 +124,11 @@ Consequently, if both $A$ and $B$ belong to $\CTN_{4,4}$, then
 \begin{equation}\label{eq:gauss-thresh}
 G_4(r) \in \CTN_{4,4} \iff r \le r_*,
 \end{equation}
-where $r_* \approx 0.682327803828$ is the unique positive real root of the cubic $r^3 + r - 1 = 0$ (strictly below the $3 \times 3$ threshold $r_3 = \sqrt{(\sqrt{5}-1)/2} \approx 0.786151377757$, the positive root of $r^4 + r^2 - 1 = 0$). Moreover, at $r = r_*$ one has $\det(G_4(r_*) \circ T_4) = 0 < \det(G_4(r_*)) = \det(G_4(r_*))\prod_{i=1}^4 (T_4)_{ii}$, proving that the reverse Oppenheim inequality $\det(A \circ B) \ge \det(A)\prod_{i=1}^4 b_{ii}$ fails in general for $A \in \CTN_{4,4}$ and $B \in \TN_{4,4}$.
+where $r_* \approx 0.682327803828$ is the unique positive real root of the cubic $r^3 + r - 1 = 0$ (strictly below the $3 \times 3$ threshold $r_3 = \sqrt{(\sqrt{5}-1)/2} \approx 0.786151377757$, the positive root of $r^4 + r^2 - 1 = 0$). Moreover, at $r = r_*$ one has $\det(G_4(r_*) \circ T_4) = 0 < \det(G_4(r_*)) = \det(G_4(r_*))\prod_{i=1}^4 (T_4)_{ii}$, proving sharply that the reverse Oppenheim inequality $\det(A \circ B) \ge \det(A)\prod_{i=1}^4 b_{ii}$ fails in general when $A \in \CTN_{4,4}$ and $B \in \TN_{4,4} \setminus \CTN_{4,4}$.
 \end{enumerate}
 \end{theorem}
 
-The remainder of the paper is organized as follows. Section~\ref{sec:prelim} establishes self-contained preliminaries: Whitney density of $\TP_n$ in $\TN_n$, explicit minor-ratio formulas for the $3 \times 3$ and $4 \times 4$ elementary bidiagonal factorizations, the 11-monomial $3 \times 3$ master identity, and the disjoint-block compound inequality $D_{\mathrm{block}}(A) \ge 0$. Section~\ref{sec:proof-main} proves Theorem~\ref{thm:main} via the 32-submatrix coverage lemma and the complete 170-monomial, 45-group exact integer master identity (Table~\ref{tab:45}). Section~\ref{sec:minimality} proves Theorem~\ref{thm:minimality} with an elementary human-checkable pigeonhole proof of $|\mathcal{S}| \ge 8$ and uniqueness of $\mathcal{T}_8$. Section~\ref{sec:oppenheim-gauss} proves Theorem~\ref{thm:oppenheim-gauss}. Section~\ref{sec:verification} documents the five-layer exact and formal verification, including the \texttt{Init}-only Lean 4.36.0 formalization, and remarks on the open $n \ge 5$ problem.
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} establishes self-contained preliminaries: Whitney density of $\TP_n$ in $\TN_n$, explicit minor-ratio formulas for the $3 \times 3$ and $4 \times 4$ elementary bidiagonal factorizations, the 11-monomial $3 \times 3$ master identity, and the disjoint-block compound inequality $D_{\mathrm{block}}(A) \ge 0$ (including its explicit 19-monomial expansion). Section~\ref{sec:proof-main} proves Theorem~\ref{thm:main} via the 32-submatrix coverage lemma and the complete 170-monomial, 45-group exact integer master identity (Table~\ref{tab:45} and Appendix~\ref{app:monomials}). Section~\ref{sec:minimality} proves Theorem~\ref{thm:minimality} with an elementary human-checkable pigeonhole proof of $|\mathcal{S}| \ge 8$, the complete $w_7$ submatrix table, and the 81-set global classification. Section~\ref{sec:oppenheim-gauss} proves Theorem~\ref{thm:oppenheim-gauss} with the full 32-entry Gaussian submatrix table. Section~\ref{sec:verification} documents the five-layer exact and formal verification and remarks on $n \ge 5$. Appendix~\ref{app:monomials} prints all $170$ monomials $P_1,\dots,P_{45}$ explicitly.
 
 \section{Self-Contained Preliminaries}\label{sec:prelim}
 
@@ -182,7 +183,7 @@ For part~(b), define the sixteen explicit minor ratios of $B \in \TP_{4,4}$ by
 \ell_5 &= \frac{\det B[2,3|1,2]\, b_{11}}{\det B[1,2|1,2]\, b_{21}}, &
 \ell_6 &= \frac{\det B[2,3,4|1,2,3]\, \det B[1,2|1,2]}{\det B[1,2,3|1,2,3]\, \det B[2,3|1,2]},
 \end{align*}
-together with $d_1 = b_{11}$ and $d_k = \det B[1,\dots,k|1,\dots,k] / \det B[1,\dots,k-1|1,\dots,k-1]$ for $k = 2,3,4$, and with $u_1,\dots,u_6$ defined by the exact transpose formulas (replacing $B$ by $B^\top$ in the formulas for $\ell_1,\dots,\ell_6$). Because $B \in \TP_{4,4}$, every numerator and denominator is a product of strictly positive minors of $B$, so all sixteen parameters are strictly positive. Direct rational simplification (corresponding to Neville elimination of $B$ from bottom to top in columns $1,2,3$ and then of $D^{-1}L^{-1}B$ by transposition, and verified identically as rational functions of the sixteen indeterminates $b_{ij}$ in \texttt{verify/verify\_zero\_float.py}) confirms $L(\ell) D(d) U(u) = B$. Part~(a) holds identically via the nine formulas $\ell_1 = b_{31}/b_{21}$, $\ell_2 = b_{21}/b_{11}$, $\ell_3 = \det B[2,3|1,2]\,b_{11}/(\det B[1,2|1,2]\,b_{21})$, $d_1 = b_{11}$, $d_2 = \det B[1,2|1,2]/b_{11}$, $d_3 = \det B/\det B[1,2|1,2]$, $u_1 = \det B[1,2|2,3]\,b_{11}/(\det B[1,2|1,2]\,b_{12})$, $u_2 = b_{12}/b_{11}$, and $u_3 = b_{13}/b_{12}$.
+together with $d_1 = b_{11}$ and $d_k = \det B[1,\dots,k|1,\dots,k] / \det B[1,\dots,k-1|1,\dots,k-1]$ for $k = 2,3,4$, and with $u_1,\dots,u_6$ defined by the exact transpose formulas (replacing $B$ by $B^\top$ in the formulas for $\ell_1,\dots,\ell_6$). Because $B \in \TP_{4,4}$, every numerator and denominator is a product of strictly positive minors of $B$, so all sixteen parameters are strictly positive. Direct rational simplification (corresponding to Neville elimination of $B$ from bottom to top in columns $1,2,3$ and then of $D^{-1}L^{-1}B$ by transposition, and verified identically as rational functions of the sixteen indeterminates $b_{ij}$ in \texttt{verify/\allowbreak verify\us zero\us float.py}) confirms $L(\ell) D(d) U(u) = B$. Part~(a) holds identically via the nine formulas $\ell_1 = b_{31}/b_{21}$, $\ell_2 = b_{21}/b_{11}$, $\ell_3 = \det B[2,3|1,2]\,b_{11}/(\det B[1,2|1,2]\,b_{21})$, $d_1 = b_{11}$, $d_2 = \det B[1,2|1,2]/b_{11}$, $d_3 = \det B/\det B[1,2|1,2]$, $u_1 = \det B[1,2|2,3]\,b_{11}/(\det B[1,2|1,2]\,b_{12})$, $u_2 = b_{12}/b_{11}$, and $u_3 = b_{13}/b_{12}$.
 \end{proof}
 
 As a warm-up illustrating our method, we obtain a self-contained one-identity proof of the Crans-Fallat-Johnson $3 \times 3$ characterization \cite{CFJ2001}.
@@ -203,7 +204,7 @@ Consequently, $A \in \TN_{3,3}$ belongs to $\CTN_{3,3}$ if and only if $\det(A \
 \end{lemma}
 
 \begin{proof}
-Expanding the product \eqref{eq:lw3} entrywise and expanding $\det(A \circ B_3(\ell,d,u))$ into its 11 distinct monomials in $(\ell,d,u)$ yields \eqref{eq:3x3-master} identically (verified over arbitrary ordered commutative rings in Lean 4 as \texttt{hadamard\_core\_3x3\_nonneg}). If $A \in \CTN_{3,3}$, then $W_3, W_3^\top \in \TN_{3,3}$ implies $\det(A \circ W_3) \ge 0$ and $\det(A \circ W_3^\top) \ge 0$. Conversely, if $A \in \TN_{3,3}$ satisfies $\det(A \circ W_3), \det(A \circ W_3^\top) \ge 0$, then every coefficient on the right-hand side of \eqref{eq:3x3-master} is nonnegative, so $\det(A \circ B) \ge 0$ for all $B \in \TP_{3,3}$ by Lemma~\ref{lem:lw}(a), hence for all $B \in \TN_{3,3}$ by Lemma~\ref{lem:density} and continuity of the determinant. All $1 \times 1$ and $2 \times 2$ minors of $A \circ B$ are nonnegative by \eqref{eq:2x2-id}, so $A \circ B \in \TN_{3,3}$ for all $B \in \TN_{3,3}$.
+Expanding the product \eqref{eq:lw3} entrywise and expanding $\det(A \circ B_3(\ell,d,u))$ into its 11 distinct monomials in $(\ell,d,u)$ yields \eqref{eq:3x3-master} identically (verified over arbitrary ordered commutative rings in Lean 4 as \texttt{hadamard\us core\us 3x3\us nonneg}). If $A \in \CTN_{3,3}$, then $W_3, W_3^\top \in \TN_{3,3}$ implies $\det(A \circ W_3) \ge 0$ and $\det(A \circ W_3^\top) \ge 0$. Conversely, if $A \in \TN_{3,3}$ satisfies $\det(A \circ W_3), \det(A \circ W_3^\top) \ge 0$, then every coefficient on the right-hand side of \eqref{eq:3x3-master} is nonnegative, so $\det(A \circ B) \ge 0$ for all $B \in \TP_{3,3}$ by Lemma~\ref{lem:lw}(a), hence for all $B \in \TN_{3,3}$ by Lemma~\ref{lem:density} and continuity of the determinant. All $1 \times 1$ and $2 \times 2$ minors of $A \circ B$ are nonnegative by \eqref{eq:2x2-id}, so $A \circ B \in \TN_{3,3}$ for all $B \in \TN_{3,3}$.
 \end{proof}
 
 Our fourth lemma supplies the single nonlinear determinantal inequality needed in the $4 \times 4$ expansion.
@@ -232,7 +233,13 @@ Multiplying both sides by $M_{12,12} = d_1 d_2 > 0$ yields
 \[
 M_{12,12} M_{34,34} \ge (d_1 d_2)^2 \det L[\{3,4\}|\{1,2\}] \det U[\{1,2\}|\{3,4\}] = M_{12,34} M_{34,12}.
 \]
-Equivalently, substituting $A = L(\ell) D(d) U(u)$ expands $D_{\mathrm{block}}(A)$ into 19 distinct monomials in $(\ell,d,u)$, every single one with coefficient $+1$ (formally verified in Lean 4 as \texttt{dblock\us nonneg\us lw}).
+Explicitly, substituting $A = L(\ell) D(d) U(u)$ expands $D_{\mathrm{block}}(A)$ into $4 + 1 + 9 + 4 + 1 = 19$ distinct unit-coefficient monomials:
+\begin{align*}
+D_{\mathrm{block}}(A) &= d_1 d_2 \Bigl[ d_1 d_3 \ell_2 \ell_3 u_2 u_3 (\ell_4 + \ell_6)(u_4 + u_6) + d_1 d_4 \ell_2 \ell_3 u_2 u_3 \\
+&\qquad\quad + d_2 d_3 (\ell_2 \ell_4 + \ell_2 \ell_6 + \ell_5 \ell_6)(u_2 u_4 + u_2 u_6 + u_5 u_6) \\
+&\qquad\quad + d_2 d_4 (\ell_2 + \ell_5)(u_2 + u_5) + d_3 d_4 \Bigr]
+\end{align*}
+(formally verified over arbitrary ordered commutative rings in Lean 4 as \texttt{dblock\us nonneg\us lw}).
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof-main}
@@ -272,7 +279,7 @@ Let $A = (a_{ij})$ be an arbitrary $4 \times 4$ matrix over a commutative ring a
 \end{equation}
 where:
 \begin{enumerate}
-\item[(a)] Each $P_g(\ell,d,u)$ is a nonempty sum of distinct monomials in $(\ell_1,\dots,\ell_6, d_1,\dots,d_4, u_1,\dots,u_6)$ with all coefficients equal to $+1$, partitioning the $170$ nonzero monomials of $\det(A \circ B_4(\ell,d,u))$ into $45$ groups;
+\item[(a)] Each $P_g(\ell,d,u)$ is the nonempty sum of distinct monomials in $\ell_1,\dots,\ell_6$, $d_1,\dots,d_4$, and $u_1,\dots,u_6$ with all coefficients equal to $+1$ listed in full in Appendix~\ref{app:monomials} (Table~\ref{tab:P170}), partitioning the $170$ nonzero monomials of $\det(A \circ B_4(\ell,d,u))$ into $45$ groups;
 \item[(b)] Each coefficient polynomial $C_g(A) \in \Z[a_{ij}]$ admits the exact nonnegative integer linear decomposition (with weights in $\{1,2,4\}$) given in Table~\ref{tab:45} in terms of $25$ generators drawn from: $\det(A)$, $\det(A \circ T_2)$, $\det(A \circ T_2^\top)$, $\det(A \circ T_4)$, $\det(A \circ T_4^\top)$, $D_{\mathrm{block}}(A)$, diagonal products $a_{11}a_{22}a_{33}a_{44}$ and $a_{ii}a_{jj} M_{\{k,l\},\{k,l\}}$, complementary $2 \times 2$ minor products $M_{\alpha,\beta} M_{\alpha^c,\beta^c}$, and products $a_{ij}\Delta_{\hat\imath,\hat\jmath}$, $a_{ij}\Delta_{\hat\imath,\hat\jmath}^{\circ W_3}$, $a_{ij}\Delta_{\hat\imath,\hat\jmath}^{\circ W_3^\top}$;
 \item[(c)] In particular, Group~$31$ consists of the single monomial $P_{31}(\ell,d,u) = d_1 d_2 d_3 d_4$ (equal to $\det B_4(\ell,d,u)$), with coefficient $C_{31}(A) = a_{11} a_{22} a_{33} a_{44}$.
 \end{enumerate}
@@ -285,15 +292,15 @@ Expanding $B_4(\ell,d,u)$ yields entrywise polynomials with $(1,1,1,1)$, $(1,2,3
 \]
 collects into exactly $170$ nonzero monomials in $(\ell,d,u)$ whose coefficients in $\Z[a_{ij}]$ fall into $45$ distinct homogeneous quartic polynomials $C_1(A),\dots,C_{45}(A)$, each a $\Z$-linear combination of the $24$ permutation monomials $\prod_{i=1}^4 a_{i,\pi(i)}$. Every generator in Table~\ref{tab:45} is likewise a $\Z$-linear combination of the same $24$ permutation monomials. Verifying \eqref{eq:master4} reduces to two finite exact integer identities:
 \begin{enumerate}
-\item[(A)] For each $\pi \in S_4$, $\mathrm{sgn}(\pi) \prod_{i=1}^4 (B_4)_{i,\pi(i)}(\ell,d,u) = \sum_{g=1}^{45} c_{g,\pi} P_g(\ell,d,u)$ in $\Z[\ell,d,u]$;
+\item[(A)] For each $\pi \in S_4$, $\mathrm{sgn}(\pi) \prod_{i=1}^4 (B_4)_{i,\pi(i)}(\ell,d,u) = \sum_{g=1}^{45} c_{g,\pi} P_g(\ell,d,u)$ in $\Z[\ell,d,u]$ (with $P_g$ as in Table~\ref{tab:P170});
 \item[(B)] For each $g \in \{1,\dots,45\}$ and $\pi \in S_4$, the coefficient of $\prod_{i=1}^4 a_{i,\pi(i)}$ in the Table~\ref{tab:45} expression for $C_g(A)$ equals $c_{g,\pi}$.
 \end{enumerate}
-Both identities hold identically over $\Z$ (and hence over every commutative ring), as verified independently in exact zero-float symbolic Python (\texttt{verify/\allowbreak verify\us zero\us float.py}) and machine-checked in \texttt{Init}-only Lean 4.36.0 (\texttt{HadamardCoreTN4.\allowbreak master\us identity\us 4x4}, with zero \texttt{sorry}, zero \texttt{native\us decide}, and axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$). Setting $\ell = u = 0$ immediately gives $B_4(0,d,0) = \mathrm{diag}(d_1,d_2,d_3,d_4)$, so the unique $d_1 d_2 d_3 d_4$ term has coefficient $a_{11}a_{22}a_{33}a_{44}$ (Group~31 in Table~\ref{tab:45}).
+Both identities hold identically over $\Z$ (and hence over every commutative ring), as verified independently in exact zero-float symbolic Python (\texttt{verify/\allowbreak verify\us zero\us float.py}) and machine-checked in \texttt{Init}-only Lean 4.36.0 (\texttt{HadamardCoreTN4.\allowbreak master\us identity\us 4x4}, with zero \texttt{sorry}, zero \texttt{native\us decide}, and axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$). Setting $\ell = u = 0$ immediately gives $B_4(0,d,0) = \mathrm{diag}(d_1,d_2,d_3,d_4)$, so the unique $d_1 d_2 d_3 d_4$ term has coefficient $a_{11}a_{22}a_{33}a_{44}$ (Group~31 in Table~\ref{tab:45} and Table~\ref{tab:P170}).
 \end{proof}
 
 {\footnotesize
 \begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{13.0cm}@{}}
-\caption{Exact nonnegative integer decompositions of all $45$ distinct coefficient polynomials $C_1(A),\dots,C_{45}(A)$ (totaling $170$ monomials in $(\ell,d,u)$) in Proposition~\ref{prop:master4}. Column ``\#'' lists the number of unit-coefficient monomials in $P_g(\ell,d,u)$.}\label{tab:45}\\
+\caption{Exact nonnegative integer decompositions of all $45$ distinct coefficient polynomials $C_1(A),\dots,C_{45}(A)$ (totaling $170$ monomials in $(\ell,d,u)$) in Proposition~\ref{prop:master4}. Column ``\#'' lists the number of unit-coefficient monomials in $P_g(\ell,d,u)$ (printed in full in Appendix~\ref{app:monomials}, Table~\ref{tab:P170}).}\label{tab:45}\\
 \toprule
 $g$ & \# & Exact decomposition of $C_g(A)$ \\
 \midrule
@@ -358,7 +365,7 @@ $g$ & \# & Exact decomposition of $C_g(A)$ \\
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 We first establish the equivalence of (i), (ii), (iii), and (iv) for $A \in \TN_{4,4}$.
 
-\emph{(i) $\implies$ (ii) $\implies$ (iii):} Immediate from $\mathcal{T}_8 \subset \{0,1\}\text{-}\TN_{4,4} \subset \TN_{4,4}$ (each matrix in $\mathcal{T}_8$ is verified directly to lie in $\TN_{4,4}$, and checked in Lean 4 as \texttt{T8\_all\_tn4}).
+\emph{(i) $\implies$ (ii) $\implies$ (iii):} Immediate from $\mathcal{T}_8 \subset \{0,1\}\text{-}\TN_{4,4} \subset \TN_{4,4}$ (each matrix in $\mathcal{T}_8$ is verified directly to lie in $\TN_{4,4}$, and checked in Lean 4 as \texttt{T8\us all\us tn4}).
 
 \emph{(iii) $\implies$ (iv):} Suppose $A \circ T \in \TN_{4,4}$ for all $T \in \mathcal{T}_8$. Then in particular $\det(A \circ T_2)$, $\det(A \circ T_2^\top)$, $\det(A \circ T_4)$, and $\det(A \circ T_4^\top)$ are nonnegative. Moreover, for any three-element index sets $\alpha,\beta \in \binom{\{1,2,3,4\}}{3}$, Lemma~\ref{lem:3x3-cov} supplies $S, S' \in \mathcal{T}_8$ with $S[\alpha|\beta] = W_3$ and $S'[\alpha|\beta] = W_3^\top$. Since $A \circ S, A \circ S' \in \TN_{4,4}$, their $3 \times 3$ minors on $(\alpha,\beta)$ satisfy
 \[
@@ -374,7 +381,7 @@ Since $A[\alpha|\beta] \in \TN_{3,3}$, Lemma~\ref{lem:3x3} yields $A[\alpha|\bet
 
 \section{Proof of Theorem~\ref{thm:minimality}}\label{sec:minimality}
 
-We now give a self-contained, elementary proof that $8$ is the exact global minimum cardinality of any $\{0,1\}$-TN test set for $\CTN_{4,4}$, and establish the uniqueness of $\mathcal{T}_8$ among the twelve inclusion-maximal coverage classes.
+We now give a self-contained, elementary proof that $8$ is the exact global minimum cardinality of any $\{0,1\}$-TN test set for $\CTN_{4,4}$, classify all $81$ minimal size-$8$ test sets across $\{0,1\}\text{-}\TN_{4,4}$, and establish the uniqueness of $\mathcal{T}_8$ among the twelve inclusion-maximal coverage classes.
 
 \begin{proof}[Proof of Theorem~\ref{thm:minimality}]
 \emph{Step 1: Construction of eight explicit witnesses.}
@@ -387,7 +394,7 @@ Both $S_b$ and $S_a$ lie in $\TN_{3,3}$ (every $2 \times 2$ minor is $1$ or $2$,
 \[
 \det(S_b \circ W) = w_{11}(4 w_{22} w_{33} - 3 w_{23} w_{32}) - w_{12}(2 w_{21} w_{33} - w_{23} w_{31}).
 \]
-All $1 \times 1$ and $2 \times 2$ minors of $S_b \circ W$ are nonnegative by \eqref{eq:2x2-id}, so $S_b \circ W \notin \TN_{3,3}$ requires $\det(S_b \circ W) < 0$. If $w_{12} w_{21} w_{33} = 0$, then the subtracted term is at most $0$ (actually $\le 0$ because $-w_{12}(0 - w_{23}w_{31}) = w_{12}w_{23}w_{31} \ge 0$), while if $w_{11} = w_{23} = w_{32} = 1$ then $w_{22} w_{33} \ge w_{23} w_{32} = 1$ forces $w_{22} = w_{33} = 1$ and $4 w_{22} w_{33} - 3 w_{23} w_{32} = 1 > 0$; thus $\det(S_b \circ W) \ge 0$ whenever $w_{12} w_{21} w_{33} = 0$. Therefore $w_{12} = w_{21} = w_{33} = 1$ is forced. By total nonnegativity of $W$, $w_{11} w_{22} \ge w_{12} w_{21} = 1$ forces $w_{11} = w_{22} = 1$. Then $\det(S_b \circ W) = (4 - 3 w_{23} w_{32}) - (2 - w_{23} w_{31}) = 2 - 3 w_{23} w_{32} + w_{23} w_{31}$, which is negative if and only if $w_{23} = w_{32} = 1$ and $w_{31} = 0$. Finally, if $w_{13} = 0$, then $\det W = \det\begin{psmallmatrix}1&1&0\\1&1&1\\0&1&1\end{psmallmatrix} = -1 < 0$, contradicting $W \in \TN_{3,3}$; hence $w_{13} = 1$ and $W = W_3^\top$. By transposition, $W = W_3$ is the unique matrix in $\{0,1\}\text{-}\TN_{3,3}$ catching $S_a$.
+All $1 \times 1$ and $2 \times 2$ minors of $S_b \circ W$ are nonnegative by \eqref{eq:2x2-id}, so $S_b \circ W \notin \TN_{3,3}$ requires $\det(S_b \circ W) < 0$. If $w_{12} w_{21} w_{33} = 0$, then $-w_{12}(2 w_{21} w_{33} - w_{23} w_{31}) = w_{12} w_{23} w_{31} \ge 0$, while if $w_{11} = w_{23} = w_{32} = 1$ then $w_{22} w_{33} \ge w_{23} w_{32} = 1$ forces $w_{22} = w_{33} = 1$ and $4 w_{22} w_{33} - 3 w_{23} w_{32} = 1 > 0$; thus $\det(S_b \circ W) \ge 0$ whenever $w_{12} w_{21} w_{33} = 0$. Therefore $w_{12} = w_{21} = w_{33} = 1$ is forced. By total nonnegativity of $W$, $w_{11} w_{22} \ge w_{12} w_{21} = 1$ forces $w_{11} = w_{22} = 1$. Then $\det(S_b \circ W) = (4 - 3 w_{23} w_{32}) - (2 - w_{23} w_{31}) = 2 - 3 w_{23} w_{32} + w_{23} w_{31}$, which is negative if and only if $w_{23} = w_{32} = 1$ and $w_{31} = 0$. Finally, if $w_{13} = 0$, then $\det W = \det\begin{psmallmatrix}1&1&0\\1&1&1\\0&1&1\end{psmallmatrix} = -1 < 0$, contradicting $W \in \TN_{3,3}$; hence $w_{13} = 1$ and $W = W_3^\top$. By transposition, $W = W_3$ is the unique matrix in $\{0,1\}\text{-}\TN_{3,3}$ catching $S_a$.
 
 Now define six $4 \times 4$ witnesses $w_1,\dots,w_6 \in \TN_{4,4}$ by embedding $S_a$ or $S_b$ into a single $3 \times 3$ submatrix with zeros in the omitted row and column:
 \begin{align*}
@@ -403,10 +410,26 @@ and define the two rank-$4$ integer witnesses
 w_7 := \begin{pmatrix} 1 & 1 & 1 & 0 \\ 1 & 2 & 2 & 0 \\ 0 & 1 & 2 & 1 \\ 0 & 1 & 2 & 2 \end{pmatrix}, \qquad
 w_8 := w_7^\top = \begin{pmatrix} 1 & 1 & 0 & 0 \\ 1 & 2 & 1 & 1 \\ 1 & 2 & 2 & 2 \\ 0 & 0 & 1 & 2 \end{pmatrix}.
 \end{equation}
-Direct computation confirms $w_7, w_8 \in \TN_{4,4}$ (all $2 \times 2$ and $3 \times 3$ minors lie in $\{0,1,2\}$ and $\det w_7 = \det w_8 = 1$). Every $3 \times 3$ submatrix of $w_7$ lies in $\CTN_{3,3}$ and in fact $w_7 \circ T \in \TN_{4,4}$ for all $T \in \mathcal{T}_8 \setminus \{T_4\}$, whereas $\det(w_7 \circ T_4) = \det\begin{psmallmatrix}1&1&0&0\\1&2&2&0\\0&1&2&1\\0&0&2&2\end{psmallmatrix} = -2 < 0$ (and symmetrically $\det(w_8 \circ T_4^\top) = -2 < 0$).
+Direct computation confirms $w_7, w_8 \in \TN_{4,4}$: all $2 \times 2$ minors of $w_7$ lie in $\{0,1,2,4\}$ (for instance, $\det w_7[2,4|2,4] = \det w_7[2,4|3,4] = 4$), all $3 \times 3$ minors lie in $\{0,1,2\}$, and $\det w_7 = \det w_8 = 1$. Moreover, Table~\ref{tab:w7-3x3} lists all $32$ exact $3 \times 3$ Hadamard minors $\Delta_{\alpha,\beta}^{\circ W_3}(w_7)$ and $\Delta_{\alpha,\beta}^{\circ W_3^\top}(w_7)$, showing every one lies in $\{0,1,2\}$; hence by Lemma~\ref{lem:3x3} every $3 \times 3$ submatrix of $w_7$ belongs to $\CTN_{3,3}$. In fact $w_7 \circ T \in \TN_{4,4}$ for all $T \in \mathcal{T}_8 \setminus \{T_4\}$, whereas $\det(w_7 \circ T_4) = \det\begin{psmallmatrix}1&1&0&0\\1&2&2&0\\0&1&2&1\\0&0&2&2\end{psmallmatrix} = -2 < 0$ (and symmetrically $\det(w_8 \circ T_4^\top) = -2 < 0$).
+
+\begin{table}[ht]
+\centering
+\caption{Exact values $\Delta_{\alpha,\beta}^{\circ W_3}(w_7)\,/\,\Delta_{\alpha,\beta}^{\circ W_3^\top}(w_7)$ for all $16$ three-by-three submatrices of $w_7$, verifying directly that every $3 \times 3$ submatrix of $w_7$ lies in $\CTN_{3,3}$.}\label{tab:w7-3x3}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\alpha \setminus \beta$ & $\{1,2,3\}$ & $\{1,2,4\}$ & $\{1,3,4\}$ & $\{2,3,4\}$ \\
+\midrule
+$\{1,2,3\}$ & $0\,/\,1$ & $1\,/\,1$ & $1\,/\,1$ & $0\,/\,0$ \\
+$\{1,2,4\}$ & $0\,/\,1$ & $2\,/\,2$ & $2\,/\,2$ & $0\,/\,0$ \\
+$\{1,3,4\}$ & $0\,/\,0$ & $1\,/\,1$ & $2\,/\,2$ & $1\,/\,0$ \\
+$\{2,3,4\}$ & $0\,/\,0$ & $1\,/\,1$ & $2\,/\,2$ & $2\,/\,0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \emph{Step 2: Uniqueness of $T_4$ for $w_7$ (and $T_4^\top$ for $w_8$).}
-Let $W \in \{0,1\}\text{-}\TN_{4,4}$ satisfy $w_7 \circ W \notin \TN_{4,4}$. Because every $3 \times 3$ submatrix of $w_7$ belongs to $\CTN_{3,3}$, all minors of $w_7 \circ W$ of order at most $3$ are nonnegative, so $\det(w_7 \circ W) < 0$. Expanding $\det(w_7 \circ W)$ by generalized Laplace expansion along rows $\{1,2\}$ and using the four zeros $(w_7)_{14} = (w_7)_{24} = (w_7)_{31} = (w_7)_{41} = 0$ leaves only two column pairs, $\{1,2\}$ and $\{1,3\}$:
+Let $W \in \{0,1\}\text{-}\TN_{4,4}$ satisfy $w_7 \circ W \notin \TN_{4,4}$. Because every $3 \times 3$ submatrix of $w_7$ belongs to $\CTN_{3,3}$ (Table~\ref{tab:w7-3x3}), all minors of $w_7 \circ W$ of order at most $3$ are nonnegative, so $\det(w_7 \circ W) < 0$. Expanding $\det(w_7 \circ W)$ by generalized Laplace expansion along rows $\{1,2\}$ and using the four zeros $(w_7)_{14} = (w_7)_{24} = (w_7)_{31} = (w_7)_{41} = 0$ leaves only two column pairs, $\{1,2\}$ and $\{1,3\}$:
 \[
 \det(w_7 \circ W) = M_{12,12}^{W} M_{34,34}^{W} - M_{12,13}^{W} M_{34,24}^{W},
 \]
@@ -447,10 +470,10 @@ $(w_4,w_5)$ at $(3,1)$; $(w_4,w_6)$ at $(2,3)$; $(w_5,w_6)$ at $(1,4)$.
 \end{enumerate}
 Hence no $W \in \{0,1\}\text{-}\TN_{4,4}$ catches two distinct witnesses among $w_1,\dots,w_8$. Any test set $\mathcal{S} \subseteq \{0,1\}\text{-}\TN_{4,4}$ characterizing $\CTN_{4,4}$ must catch every $w_k \notin \CTN_{4,4}$ ($k=1,\dots,8$), so $|\mathcal{S}| \ge 8$ by the pigeonhole principle. Since each $T \in \mathcal{T}_8$ catches exactly one $w_k$, every element of $\mathcal{T}_8$ is strictly irredundant. This proves part~(a).
 
-\emph{Step 4: Proof of part~(b) (twelve maximal coverage classes, uniqueness of $\mathcal{T}_8$, and redundancy identities).}
-Exhaustive evaluation of the $34$-bit coverage signature $\sigma(W)$ over all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$ (verified in exact integer arithmetic in \texttt{verify/verify\_zero\_float.py}) shows that the inclusion-maximal signatures are realized uniquely by the twelve matrices $\mathcal{M}_{12} := \mathcal{T}_8 \cup \{V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$: specifically, $|\sigma(T_1)| = |\sigma(T_1^\top)| = 9$, $|\sigma(T_2)| = |\sigma(T_2^\top)| = 7$, $|\sigma(V_{\mathrm{col}})| = |\sigma(V_{\mathrm{col}}^\top)| = |\sigma(V_{\mathrm{row}})| = |\sigma(V_{\mathrm{row}}^\top)| = 6$, $|\sigma(T_4)| = |\sigma(T_4^\top)| = 5$, and $|\sigma(T_3)| = |\sigma(T_3^\top)| = 4$.
+\emph{Step 4: Proof of parts~(b) and~(c) (global $81$-set classification, twelve maximal signatures, and redundancy identities).}
+For any characterizing set $\mathcal{S} \subseteq \{0,1\}\text{-}\TN_{4,4}$, covering all $34$ bits of $\sigma$ is a \emph{necessary} condition: each of the $32$ three-by-three test patterns $(\alpha,\beta,W_3)$ or $(\alpha,\beta,W_3^\top)$ is uniquely required to detect the embedded $S_a$ or $S_b$ witness on $\alpha \times \beta$ (by Step~1), while bits $33$ and $34$ are required to detect $w_7$ and $w_8$. Note that $\sigma(W)$ does not separately encode the $4 \times 4$ determinants $\det(A \circ T_2) \ge 0$ and $\det(A \circ T_2^\top) \ge 0$. However, exhaustive enumeration of all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$ (verified in exact integer arithmetic in \texttt{verify/\allowbreak verify\us zero\us float.py}) shows that every size-$8$ subset $\mathcal{S} \subseteq \{0,1\}\text{-}\TN_{4,4}$ covering all $34$ bits must pick one catcher from each of the eight disjoint witness buckets (of sizes $6, 6, 9, 9, 7, 7, 1, 1$ for $w_1,\dots,w_8$), and among all $6^2 \cdot 9^2 \cdot 7^2 = 142{,}884$ combinations, exactly $81 = 9 \times 9$ cover all $34$ bits: in every single one, the six matrices $\{T_1, T_1^\top, T_2, T_2^\top, T_4, T_4^\top\}$ are uniquely forced, while the catchers of $w_3$ and $w_4$ range independently over the $9$-element family $\mathcal{C}_3$ (obtained from $T_3$ by independently zeroing $\emptyset$, $\{(2,1)\}$, or $\{(1,1),(2,1)\}$ in column $1$ and $\emptyset$, $\{(4,3)\}$, or $\{(4,3),(4,4)\}$ in row $4$) and its transpose $\mathcal{C}_3^\top$. Because every such size-$8$ cover automatically contains $T_2, T_2^\top, T_4, T_4^\top$ and covers all $32$ three-by-three conditions, Theorem~\ref{thm:main}(iv) implies that every one of these $81$ sets is also \emph{sufficient}, proving part~(b).
 
-To see directly why $\mathcal{T}_8$ is the \emph{unique} $8$-element cover inside $\mathcal{M}_{12}$, observe from direct inspection of these twelve matrices that six of our eight witnesses are caught by a \emph{unique} matrix in $\mathcal{M}_{12}$: $w_7$ only by $T_4$, $w_8$ only by $T_4^\top$, $w_3$ only by $T_3$, $w_4$ only by $T_3^\top$, $w_2$ only by $T_1$, and $w_1$ only by $T_1^\top$. Thus every $8$-element cover $\mathcal{S} \subset \mathcal{M}_{12}$ must contain $\{T_1, T_1^\top, T_3, T_3^\top, T_4, T_4^\top\}$, leaving two slots to choose from $\{T_2, T_2^\top, V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$. Among the remaining uncovered $3 \times 3$ conditions, both $(\{1,2,3\},\{1,2,4\},W_3^\top)$ and $(\{1,3,4\},\{2,3,4\},W_3^\top)$ require a matrix from $\{T_2, V_{\mathrm{col}}, V_{\mathrm{row}}\}$, while their transposes require a matrix from $\{T_2^\top, V_{\mathrm{col}}^\top, V_{\mathrm{row}}^\top\}$. Since only two slots remain, exactly one matrix must be chosen from each triple. Because $V_{\mathrm{col}}$ misses $(\{1,3,4\},\{2,3,4\},W_3^\top)$ and $V_{\mathrm{row}}$ misses $(\{1,2,3\},\{1,2,4\},W_3^\top)$, the unique choice is $T_2$ (and symmetrically $T_2^\top$), forcing $\mathcal{S} = \mathcal{T}_8$.
+For part~(c), exhaustive evaluation of $\sigma(W)$ over all $2{,}011$ matrices confirms that the inclusion-maximal (non-dominated) signatures are realized uniquely by the twelve matrices $\mathcal{M}_{12} = \mathcal{T}_8 \cup \{V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$, with $|\sigma(T_1)| = |\sigma(T_1^\top)| = 9$, $|\sigma(T_2)| = |\sigma(T_2^\top)| = 7$, $|\sigma(V_{\mathrm{col}})| = |\sigma(V_{\mathrm{col}}^\top)| = |\sigma(V_{\mathrm{row}})| = |\sigma(V_{\mathrm{row}}^\top)| = 6$, $|\sigma(T_4)| = |\sigma(T_4^\top)| = 5$, and $|\sigma(T_3)| = |\sigma(T_3^\top)| = 4$. To see directly why $\mathcal{T}_8$ is the unique $8$-element cover inside $\mathcal{M}_{12}$, observe by inspection that six witnesses are caught by a unique matrix in $\mathcal{M}_{12}$ ($w_7$ only by $T_4$, $w_8$ only by $T_4^\top$, $w_3$ only by $T_3$, $w_4$ only by $T_3^\top$, $w_2$ only by $T_1$, and $w_1$ only by $T_1^\top$), leaving two slots from $\{T_2, T_2^\top, V_{\mathrm{col}}, V_{\mathrm{col}}^\top, V_{\mathrm{row}}, V_{\mathrm{row}}^\top\}$. Among the remaining uncovered $3 \times 3$ conditions, both $(\{1,2,3\},\{1,2,4\},W_3^\top)$ and $(\{1,3,4\},\{2,3,4\},W_3^\top)$ require a matrix from $\{T_2, V_{\mathrm{col}}, V_{\mathrm{row}}\}$, while their transposes require one from $\{T_2^\top, V_{\mathrm{col}}^\top, V_{\mathrm{row}}^\top\}$. Because $V_{\mathrm{col}}$ misses $(\{1,3,4\},\{2,3,4\},W_3^\top)$ and $V_{\mathrm{row}}$ misses $(\{1,2,3\},\{1,2,4\},W_3^\top)$, $T_2$ (and symmetrically $T_2^\top$) is uniquely forced. Likewise, $\mathcal{T}_8$ is the unique entrywise-maximal set among all $81$ covers in part~(b) since $T_3 = \max \mathcal{C}_3$ and $T_3^\top = \max \mathcal{C}_3^\top$.
 
 Finally, we prove the three exact redundancy identities \eqref{eq:red-T1}, \eqref{eq:red-Vcol}, \eqref{eq:red-Vrow}:
 \begin{itemize}
@@ -469,12 +492,12 @@ Let $A \in \CTN_{4,4}$ and $B \in \TN_{4,4}$. By Lemma~\ref{lem:density} and con
 \[
 \det(A \circ B) \ge P_{31}(\ell,d,u) C_{31}(A) = \left(\prod_{i=1}^4 a_{ii}\right) \det(B)
 \]
-(formally verified over arbitrary ordered commutative rings in Lean 4 as \texttt{oppenheim\_tn4}). For the second inequality in \eqref{eq:oppenheim}, it suffices by Lemma~\ref{lem:density} to check $\prod_{i=1}^4 a_{ii} \ge \det(A)$ for $A \in \TP_{4,4}$: writing $A = L D U$ with unit lower/upper triangular $L, U \in \TN_{4,4}$ and $D = \mathrm{diag}(d_1,d_2,d_3,d_4) > 0$, each diagonal entry satisfies $a_{ii} = \sum_{k=1}^i L_{ik} d_k U_{ki} \ge L_{ii} d_i U_{ii} = d_i$, so $\prod_{i=1}^4 a_{ii} \ge d_1 d_2 d_3 d_4 = \det(A)$ (Lean 4: \texttt{hadamard\_diag\_ge\_det\_lw}). Equality in \eqref{eq:oppenheim} holds whenever $B = I_4$ (or $A = I_4$). When both $A, B \in \CTN_{4,4}$, applying the bound to $(A,B)$ and $(B,A)$ yields the symmetrized maximum.
+(formally verified over arbitrary ordered commutative rings in Lean 4 as \texttt{oppenheim\us tn4}). For the second inequality in \eqref{eq:oppenheim}, it suffices by Lemma~\ref{lem:density} to check $\prod_{i=1}^4 a_{ii} \ge \det(A)$ for $A \in \TP_{4,4}$: writing $A = L D U$ with unit lower/upper triangular $L, U \in \TN_{4,4}$ and $D = \mathrm{diag}(d_1,d_2,d_3,d_4) > 0$, each diagonal entry satisfies $a_{ii} = \sum_{k=1}^i L_{ik} d_k U_{ki} \ge L_{ii} d_i U_{ii} = d_i$, so $\prod_{i=1}^4 a_{ii} \ge d_1 d_2 d_3 d_4 = \det(A)$ (Lean 4: \texttt{hadamard\us diag\us ge\us det\us lw}). Equality in the first inequality of \eqref{eq:oppenheim} holds whenever $B$ is diagonal (in particular for $B = I_4$), and in both inequalities whenever both $A$ and $B$ are diagonal. When both $A, B \in \CTN_{4,4}$, applying the bound to $(A,B)$ and $(B,A)$ yields the symmetrized maximum.
 
 \emph{Part (b): Exact Gaussian kernel threshold and failure of reverse Oppenheim.}
 Let $r \in (0,1)$ and $G_4(r) = \bigl(r^{(i-j)^2}\bigr)_{i,j=1}^4$. Setting $\varepsilon = -1/\ln r > 0$ in the proof of Lemma~\ref{lem:density} shows $G_4(r) \in \TP_{4,4}$ (with $\det G_4(r) = (1-r^2)^6 (1+r^2)^2 (1-r+r^2)(1+r+r^2) > 0$). By Theorem~\ref{thm:main} and symmetry $G_4(r)^\top = G_4(r)$, we have $G_4(r) \in \CTN_{4,4}$ if and only if all $32$ three-by-three Hadamard minors $\Delta_{\alpha,\beta}^{\circ W_3}(G_4(r)), \Delta_{\alpha,\beta}^{\circ W_3^\top}(G_4(r))$ and the two $4 \times 4$ determinants $\det(G_4(r) \circ T_2)$ and $\det(G_4(r) \circ T_4)$ are nonnegative.
 
-Direct symbolic expansion (verified both in \texttt{verify/verify\_zero\_float.py} and in Lean 4 as \texttt{gaussian\_T4\_factorization}) gives
+Direct symbolic expansion (verified both in \texttt{verify/\allowbreak verify\us zero\us float.py} and in Lean 4 as \texttt{gaussian\us T4\us factorization}) gives
 \begin{equation}\label{eq:gauss-T4}
 \det\bigl(G_4(r) \circ T_4\bigr) = (1 - r^2)^2 (1 + r + r^3)(1 - r - r^3).
 \end{equation}
@@ -490,7 +513,7 @@ u := r^2 \le r_*^2 < \left(\frac{683}{1000}\right)^2 = \frac{466{,}489}{10^6} < 
 
 From \eqref{eq:gauss-T4}, $\det(G_4(r) \circ T_4) < 0$ for all $r \in (r_*, 1)$, proving necessity ($G_4(r) \in \CTN_{4,4} \implies r \le r_*$). For sufficiency, assume $r \in (0, r_*]$, so $u = r^2 \in (0, 467/1000) \subset (0, 1/2)$ by \eqref{eq:u-bound}. We verify positivity of $\det(G_4(r) \circ T_2)$ and of all $32$ three-by-three Hadamard minors:
 \begin{enumerate}
-\item Direct expansion (Lean 4: \texttt{gaussian\_T2\_factorization}) gives
+\item Direct expansion (Lean 4: \texttt{gaussian\us T2\us factorization}) gives
 \[
 \det\bigl(G_4(r) \circ T_2\bigr) = (1 - u)\, f_{T_2}(u), \qquad f_{T_2}(u) := 1 - 2u - u^2 + u^3 + u^4 + u^5.
 \]
@@ -498,28 +521,46 @@ On $[0, 1/2]$, we have $f_{T_2}'(u) = -2 - 2u + 3u^2 + 4u^3 + 5u^4 \le -2 + \fra
 \[
 f_{T_2}(u) > f_{T_2}\!\left(\frac{467}{1000}\right) = \frac{19{,}533{,}208{,}088{,}107}{10^{15}} > 0
 \]
-(Lean 4: \texttt{fT2\_pos\_at\_467\_over\_1000}), so $\det(G_4(r) \circ T_2) > 0$.
-\item Up to positive prefactors of the form $r^k (1 - u)(1 + u)^\varepsilon$ ($k \in \{0,1,2,3\}$, $\varepsilon \in \{0,1\}$), all $32$ determinants $\Delta_{\alpha,\beta}^{\circ W_3}(G_4(r))$ and $\Delta_{\alpha,\beta}^{\circ W_3^\top}(G_4(r))$ reduce to exactly six polynomials in $u = r^2$ (verified exhaustively in \texttt{verify/verify\_zero\_float.py}), every one of which is trivially positive on $u \in (0, 1/2)$:
+(Lean 4: \texttt{fT2\us pos\us at\us 467\us over\us 1000}), so $\det(G_4(r) \circ T_2) > 0$.
+\item Defining the six polynomials in $u = r^2$,
 \begin{align*}
-1 - u - u^2 &> 1 - \tfrac{1}{2} - \tfrac{1}{4} = \tfrac{1}{4} > 0, \\
-1 - u - u^3 &> 1 - \tfrac{1}{2} - \tfrac{1}{8} = \tfrac{3}{8} > 0, \\
-1 - u^2 - u^3 &> 1 - \tfrac{1}{4} - \tfrac{1}{8} = \tfrac{5}{8} > 0, \\
-1 - u^2 - u^4 - u^6 &> 1 - \tfrac{1}{4} - \tfrac{1}{16} - \tfrac{1}{64} = \tfrac{43}{64} > 0, \\
-1 + u - u^2 - u^3 - u^4 &= 1 + u(1 - u - u^2 - u^3) > 1 + \tfrac{u}{8} > 0, \\
-1 - u + u^2 - u^3 - u^5 &= (1 - u) + u^2(1 - u - u^3) > \tfrac{1}{2} > 0.
+q_1(u) &:= 1 - u - u^2 > 1 - \tfrac{1}{2} - \tfrac{1}{4} = \tfrac{1}{4} > 0, \\
+q_2(u) &:= 1 - u - u^3 > 1 - \tfrac{1}{2} - \tfrac{1}{8} = \tfrac{3}{8} > 0, \\
+q_3(u) &:= 1 - u^2 - u^3 > 1 - \tfrac{1}{4} - \tfrac{1}{8} = \tfrac{5}{8} > 0, \\
+q_4(u) &:= 1 - u^2 - u^4 - u^6 > 1 - \tfrac{1}{4} - \tfrac{1}{16} - \tfrac{1}{64} = \tfrac{43}{64} > 0, \\
+q_5(u) &:= 1 + u - u^2 - u^3 - u^4 = 1 + u(1 - u - u^2 - u^3) > 1 + \tfrac{u}{8} > 0, \\
+q_6(u) &:= 1 - u + u^2 - u^3 - u^5 = (1 - u) + u^2(1 - u - u^3) > \tfrac{1}{2} > 0,
 \end{align*}
+every one of the $32$ determinants $\Delta_{\alpha,\beta}^{\circ W_3}(G_4(r))$ and $\Delta_{\alpha,\beta}^{\circ W_3^\top}(G_4(r))$ equals $(1 - u)$ times the explicit positive factor recorded in Table~\ref{tab:gauss32} (verified symbolically in \texttt{verify/\allowbreak verify\us zero\us float.py}), and is therefore strictly positive for all $u \in (0, 1/2)$.
 \end{enumerate}
-Thus every condition in Theorem~\ref{thm:main}(iv) holds for all $r \in (0, r_*]$, proving \eqref{eq:gauss-thresh}. For comparison, the $3 \times 3$ Gaussian kernel satisfies $\det(G_3(r) \circ W_3) = \det(G_3(r) \circ W_3^\top) = (1-r^2)(1-r^2-r^4)$, giving the strictly larger threshold $r_3 = \sqrt{(\sqrt{5}-1)/2} \approx 0.786151377757$. Finally, at $r = r_*$ we have $A := G_4(r_*) \in \CTN_{4,4} \cap \TP_{4,4}$ and $B := T_4 \in \TN_{4,4}$ with $\prod_{i=1}^4 b_{ii} = 1$, yet $\det(A \circ B) = 0 < \det(A) = \det(A)\prod_{i=1}^4 b_{ii}$, showing that the reverse Oppenheim inequality fails in general.
+
+\begin{table}[ht]
+\centering
+\caption{Exact factorization of all $32$ three-by-three Gaussian Hadamard minors of $G_4(r)$, divided by $(1 - u)$ with $u = r^2$. Each cell gives the $W_3\,/\,W_3^\top$ factors (a single entry indicates both coincide).}\label{tab:gauss32}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\alpha \setminus \beta$ & $\{1,2,3\}$ & $\{1,2,4\}$ & $\{1,3,4\}$ & $\{2,3,4\}$ \\
+\midrule
+$\{1,2,3\}$ & $q_1$ & $rq_3\,/\,r(1+u)q_2$ & $r^2(1+u)q_2\,/\,r^2q_3$ & $r^3q_1$ \\
+$\{1,2,4\}$ & $r(1+u)q_2\,/\,rq_3$ & $(1+u)q_6$ & $r(1+u)q_4\,/\,rq_5$ & $r^2(1+u)q_2\,/\,r^2q_3$ \\
+$\{1,3,4\}$ & $r^2q_3\,/\,r^2(1+u)q_2$ & $rq_5\,/\,r(1+u)q_4$ & $(1+u)q_6$ & $rq_3\,/\,r(1+u)q_2$ \\
+$\{2,3,4\}$ & $r^3q_1$ & $r^2q_3\,/\,r^2(1+u)q_2$ & $r(1+u)q_2\,/\,rq_3$ & $q_1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus every condition in Theorem~\ref{thm:main}(iv) holds for all $r \in (0, r_*]$, proving \eqref{eq:gauss-thresh}. For comparison, the $3 \times 3$ Gaussian kernel satisfies $\det(G_3(r) \circ W_3) = \det(G_3(r) \circ W_3^\top) = (1-r^2)(1-r^2-r^4)$, giving the strictly larger threshold $r_3 = \sqrt{(\sqrt{5}-1)/2} \approx 0.786151377757$. Finally, at $r = r_*$ we have $A := G_4(r_*) \in \CTN_{4,4} \cap \TP_{4,4}$ and $B := T_4 \in \TN_{4,4}$ with $\prod_{i=1}^4 b_{ii} = 1$, yet $\det(A \circ B) = 0 < \det(A) = \det(A)\prod_{i=1}^4 b_{ii}$, proving sharply that the reverse Oppenheim inequality fails in general when $B \notin \CTN_{4,4}$.
 \end{proof}
 
 \section{Exact and Formal Verification, and Outlook for \texorpdfstring{$n \ge 5$}{n >= 5}}\label{sec:verification}
 
 To ensure complete reliability of every algebraic identity, combinatorial enumeration, and rational bound, the entire proof is backed by a five-layer verification suite hosted in the public MIT repository \url{https://github.com/lluiseriksson/hadamard-core-tn4}:
 \begin{enumerate}
-\item \emph{Zero-Float Exact Symbolic Verification (\texttt{verify/\allowbreak verify\us zero\us float.py}):} Self-audited by Python's \texttt{ast} module to contain $(0,0,0)$ float literals, forbidden floating-point imports, and \texttt{float}/\texttt{complex} calls. Verifies Lemma~\ref{lem:lw} (both 9-parameter and 16-parameter rational bidiagonal factorizations), Lemma~\ref{lem:3x3} (11-monomial $3 \times 3$ master identity), Lemma~\ref{lem:dblock} (19-term unit-positive expansion of $D_{\mathrm{block}}$ and Cauchy-Binet identities), Lemma~\ref{lem:3x3-cov} (all 32 submatrix coverages), Proposition~\ref{prop:master4} (all 45 coefficient polynomials, 170 monomials, 25 generators, exact integer weights in $\{1,2,4\}$, and Group~31), Theorem~\ref{thm:minimality} (exhaustive enumeration of all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$, zero witness overlaps, uniqueness of $T_4$ and $T_4^\top$, the 12 maximal coverage signatures, unique size-$8$ cover $\mathcal{T}_8$, and exact redundancy identities), and Theorem~\ref{thm:oppenheim-gauss} (exact rational brackets, Sturm real-root isolation via \texttt{sympy.real\us roots}, and exact factorizations).
+\item \emph{Zero-Float Exact Symbolic Verification (\texttt{verify/\allowbreak verify\us zero\us float.py}):} Self-audited by Python's \texttt{ast} module to contain $(0,0,0)$ float literals, forbidden floating-point imports, and \texttt{float}/\texttt{complex} calls. Verifies Lemma~\ref{lem:lw} (both 9-parameter and 16-parameter rational bidiagonal factorizations), Lemma~\ref{lem:3x3} (11-monomial $3 \times 3$ master identity), Lemma~\ref{lem:dblock} (19-term factored and expanded $D_{\mathrm{block}}$ plus Cauchy-Binet identities), Lemma~\ref{lem:3x3-cov} (all 32 submatrix coverages), Proposition~\ref{prop:master4} (all 45 coefficient polynomials, 170 monomials, 25 generators, exact integer weights in $\{1,2,4\}$, and Group~31), Theorem~\ref{thm:minimality} (all $w_7$ minors, exhaustive enumeration of all $2{,}011$ matrices in $\{0,1\}\text{-}\TN_{4,4}$, zero witness overlaps, uniqueness of $T_4$ and $T_4^\top$, complete $81$-set global size-$8$ classification, the 12 maximal coverage signatures, and exact redundancy identities), and Theorem~\ref{thm:oppenheim-gauss} (exact rational brackets, all $32$ Gaussian $q_1,\dots,q_6$ factorizations, and Sturm real-root isolation via \texttt{sympy.real\us roots}).
 \item \emph{50-Digit High-Precision Cross-Check (\texttt{verify/\allowbreak hp\us check.py}):} Independent numerical verification at \texttt{mp.dps = 50} via \texttt{mpmath}, checking the master identities on irrational $\TP_4$ matrices, the exact $50$-digit root $r_* = 0.6823278038280193273694837397110482568912\dots$, and sign flips across $r_* \pm 10^{-30}$.
 \item \emph{Adversarial Test Suite (\texttt{tests/\allowbreak test\us hadamard\us core.py}):} Runs under \texttt{pytest -W error} with explicit negative controls verifying that dropping any one of the eight matrices from $\mathcal{T}_8$ admits a false positive, that $G_4(6824/10000) \notin \CTN_{4,4}$, that the reverse Oppenheim inequality fails at $G_4(r_*) \circ T_4$, and that non-TN opposite-corner matrices violate the characterization.
-\item \emph{\texttt{Init}-Only Lean 4.36.0 Formalization:} Inside \texttt{lean/}, the files \texttt{HadamardCoreTN4.lean} and \texttt{AuditAxioms.lean} compile with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\us decide}. All 17 audited theorems (algebraic results proved polymorphically over arbitrary ordered commutative rings) have axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (no \texttt{Classical.choice}):
+\item \emph{\texttt{Init}-Only Lean 4.36.0 Formalization:} Inside \texttt{lean/}, the files \texttt{HadamardCoreTN4.lean} and \texttt{AuditAxioms.lean} compile with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\us decide}. Using a self-contained \texttt{OrderedCommRing} structure, all 17 audited theorems certify the finite algebraic identities, polynomial nonnegativity over arbitrary ordered commutative rings, combinatorial witness/coverage checks, and exact rational Gaussian bounds, with axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (no \texttt{Classical.choice}); the analytic density argument (Lemma~\ref{lem:density}) and positivity of the bidiagonal minor ratios for $\TP_n$ (Lemma~\ref{lem:lw}) are proved on paper (with the rational identities of Lemma~\ref{lem:lw} verified symbolically in Layer~1):
 \begin{center}
 \footnotesize\ttfamily
 \begin{tabular}{@{}lll@{}}
@@ -531,12 +572,81 @@ gaussian\_T4\_factorization & gaussian\_T2\_factorization & rstar\_lower\_bracke
 rstar\_upper\_bracket & fT2\_pos\_at\_467\_over\_1000 & \\
 \end{tabular}
 \end{center}
-\item \emph{Continuous Integration:} Automated GitHub Actions workflow executing all four verification layers plus \texttt{pdflatex} compilation on every push.
+\item \emph{Continuous Integration:} Automated GitHub Actions workflow executing all four verification layers plus three-pass \texttt{pdflatex} compilation on every push.
 \end{enumerate}
 
 \begin{remark}[The Higher-Dimensional Case $n \ge 5$]
 It remains an open problem (asked in \cite{CFJ2001,FJ2011}) whether $\CTN_{n,n}$ is characterized by testing against $\{0,1\}\text{-}\TN_{n,n}$ for $n \ge 5$. Preliminary exact enumeration identifies $1{,}096$ unit-diagonal $\{0,1\}\text{-}\TN_{5,5}$ matrices producing $88$ distinct determinant patterns, and joint numerical optimization over $\TN_{5,5}$ did not produce a counterexample to $\{0,1\}$-TN sufficiency at $n=5$. Extending the bidiagonal master-identity method of Proposition~\ref{prop:master4} to $n=5$ faces an expansion over $25$ parameters and higher-order compound inequalities generalizing Lemma~\ref{lem:dblock}, which we leave for future work.
 \end{remark}
+
+\appendix
+\section{Complete 170-Monomial Table for Proposition~\ref{prop:master4}}\label{app:monomials}
+
+Table~\ref{tab:P170} lists all $170$ unit-coefficient monomials of the $45$ polynomials $P_1(\ell,d,u),\dots,P_{45}(\ell,d,u)$ in \eqref{eq:master4}, matching the group numbering $g = 1,\dots,45$ of Table~\ref{tab:45}, so that Proposition~\ref{prop:master4} is completely self-contained and verifiable directly from the manuscript.
+
+{\scriptsize
+\begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{13.4cm}@{}}
+\caption{All $170$ monomials partitioning $P_1(\ell,d,u),\dots,P_{45}(\ell,d,u)$ in Proposition~\ref{prop:master4} (every monomial enters with coefficient $+1$).}\label{tab:P170}\\
+\toprule
+$g$ & \# & Explicit monomial sum $P_g(\ell,d,u)$ \\
+\midrule
+\endfirsthead
+\toprule
+$g$ & \# & Explicit monomial sum $P_g(\ell,d,u)$ \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 17 & $\ell_3\ell_6d_1^2d_3^2u_3u_6$ $+$ $\ell_3\ell_6d_1^2d_3^2u_3u_4$ $+$ $\ell_3\ell_6d_1^2d_3^2u_1u_3$ $+$ $\ell_3\ell_5\ell_6d_1^2d_2d_3u_3u_4u_5$ $+$ $\ell_3\ell_5\ell_6d_1^2d_2d_3u_1u_3u_5$ $+$ $\ell_3\ell_4d_1^2d_3^2u_3u_6$ $+$ $\ell_3\ell_4d_1^2d_3^2u_3u_4$ $+$ $\ell_3\ell_4d_1^2d_3^2u_1u_3$ $+$ $\ell_3\ell_4\ell_5d_1^2d_2d_3u_3u_5u_6$ $+$ $\ell_3\ell_4\ell_5^2d_1^2d_2^2u_3u_4u_5^2$ $+$ $\ell_3\ell_4\ell_5^2d_1^2d_2^2u_1u_3u_5^2$ $+$ $\ell_1\ell_3d_1^2d_3^2u_3u_6$ $+$ $\ell_1\ell_3d_1^2d_3^2u_3u_4$ $+$ $\ell_1\ell_3d_1^2d_3^2u_1u_3$ $+$ $\ell_1\ell_3\ell_5d_1^2d_2d_3u_3u_5u_6$ $+$ $\ell_1\ell_3\ell_5^2d_1^2d_2^2u_3u_4u_5^2$ $+$ $\ell_1\ell_3\ell_5^2d_1^2d_2^2u_1u_3u_5^2$ \\
+2 & 16 & $\ell_4\ell_5^2d_1d_2^3u_4u_5^2$ $+$ $\ell_4\ell_5^2d_1d_2^3u_2u_4u_5$ $+$ $\ell_4\ell_5^2d_1d_2^3u_1u_5^2$ $+$ $\ell_4\ell_5^2d_1d_2^3u_1u_2^2$ $+$ $\ell_2\ell_4\ell_5d_1d_2^3u_4u_5^2$ $+$ $\ell_2\ell_4\ell_5d_1d_2^3u_2u_4u_5$ $+$ $\ell_2\ell_4\ell_5d_1d_2^3u_1u_5^2$ $+$ $\ell_2\ell_4\ell_5d_1d_2^3u_1u_2^2$ $+$ $\ell_1\ell_5^2d_1d_2^3u_4u_5^2$ $+$ $\ell_1\ell_5^2d_1d_2^3u_2u_4u_5$ $+$ $\ell_1\ell_5^2d_1d_2^3u_1u_5^2$ $+$ $\ell_1\ell_5^2d_1d_2^3u_1u_2^2$ $+$ $\ell_1\ell_2^2d_1d_2^3u_4u_5^2$ $+$ $\ell_1\ell_2^2d_1d_2^3u_2u_4u_5$ $+$ $\ell_1\ell_2^2d_1d_2^3u_1u_5^2$ $+$ $\ell_1\ell_2^2d_1d_2^3u_1u_2^2$ \\
+3 & 13 & $\ell_5d_1d_2^2d_4u_5$ $+$ $\ell_5d_1d_2^2d_4u_2$ $+$ $\ell_5\ell_6d_1d_2^2d_3u_5u_6$ $+$ $\ell_5\ell_6d_1d_2^2d_3u_2u_6$ $+$ $\ell_5\ell_6d_1d_2^2d_3u_2u_4$ $+$ $\ell_2d_1d_2^2d_4u_5$ $+$ $\ell_2d_1d_2^2d_4u_2$ $+$ $\ell_2\ell_6d_1d_2^2d_3u_5u_6$ $+$ $\ell_2\ell_6d_1d_2^2d_3u_2u_6$ $+$ $\ell_2\ell_6d_1d_2^2d_3u_2u_4$ $+$ $\ell_2\ell_4d_1d_2^2d_3u_5u_6$ $+$ $\ell_2\ell_4d_1d_2^2d_3u_2u_6$ $+$ $\ell_2\ell_4d_1d_2^2d_3u_2u_4$ \\
+4 & 9 & $\ell_5\ell_6d_1d_2^2d_3u_4u_5$ $+$ $\ell_5\ell_6d_1d_2^2d_3u_1u_5$ $+$ $\ell_5\ell_6d_1d_2^2d_3u_1u_2$ $+$ $\ell_2\ell_6d_1d_2^2d_3u_4u_5$ $+$ $\ell_2\ell_6d_1d_2^2d_3u_1u_5$ $+$ $\ell_2\ell_6d_1d_2^2d_3u_1u_2$ $+$ $\ell_2\ell_4d_1d_2^2d_3u_4u_5$ $+$ $\ell_2\ell_4d_1d_2^2d_3u_1u_5$ $+$ $\ell_2\ell_4d_1d_2^2d_3u_1u_2$ \\
+5 & 9 & $\ell_4\ell_5d_1d_2^2d_3u_5u_6$ $+$ $\ell_4\ell_5d_1d_2^2d_3u_2u_6$ $+$ $\ell_4\ell_5d_1d_2^2d_3u_2u_4$ $+$ $\ell_1\ell_5d_1d_2^2d_3u_5u_6$ $+$ $\ell_1\ell_5d_1d_2^2d_3u_2u_6$ $+$ $\ell_1\ell_5d_1d_2^2d_3u_2u_4$ $+$ $\ell_1\ell_2d_1d_2^2d_3u_5u_6$ $+$ $\ell_1\ell_2d_1d_2^2d_3u_2u_6$ $+$ $\ell_1\ell_2d_1d_2^2d_3u_2u_4$ \\
+6 & 9 & $\ell_6d_1d_2d_3^2u_6$ $+$ $\ell_6d_1d_2d_3^2u_4$ $+$ $\ell_6d_1d_2d_3^2u_1$ $+$ $\ell_4d_1d_2d_3^2u_6$ $+$ $\ell_4d_1d_2d_3^2u_4$ $+$ $\ell_4d_1d_2d_3^2u_1$ $+$ $\ell_1d_1d_2d_3^2u_6$ $+$ $\ell_1d_1d_2d_3^2u_4$ $+$ $\ell_1d_1d_2d_3^2u_1$ \\
+7 & 9 & $\ell_4\ell_5d_1d_2^2d_3u_4u_5$ $+$ $\ell_4\ell_5d_1d_2^2d_3u_1u_5$ $+$ $\ell_4\ell_5d_1d_2^2d_3u_1u_2$ $+$ $\ell_1\ell_5d_1d_2^2d_3u_4u_5$ $+$ $\ell_1\ell_5d_1d_2^2d_3u_1u_5$ $+$ $\ell_1\ell_5d_1d_2^2d_3u_1u_2$ $+$ $\ell_1\ell_2d_1d_2^2d_3u_4u_5$ $+$ $\ell_1\ell_2d_1d_2^2d_3u_1u_5$ $+$ $\ell_1\ell_2d_1d_2^2d_3u_1u_2$ \\
+8 & 8 & $\ell_4\ell_5^2d_1d_2^3u_1u_2u_5$ $+$ $\ell_2\ell_4\ell_5d_1d_2^3u_1u_2u_5$ $+$ $\ell_1\ell_5^2d_1d_2^3u_1u_2u_5$ $+$ $\ell_1\ell_2\ell_5d_1d_2^3u_4u_5^2$ $+$ $\ell_1\ell_2\ell_5d_1d_2^3u_2u_4u_5$ $+$ $\ell_1\ell_2\ell_5d_1d_2^3u_1u_5^2$ $+$ $\ell_1\ell_2\ell_5d_1d_2^3u_1u_2^2$ $+$ $\ell_1\ell_2^2d_1d_2^3u_1u_2u_5$ \\
+9 & 6 & $\ell_2\ell_3\ell_6d_1^2d_2d_3u_3u_4u_5$ $+$ $\ell_2\ell_3\ell_6d_1^2d_2d_3u_1u_3u_5$ $+$ $\ell_2\ell_3\ell_4d_1^2d_2d_3u_3u_4u_5$ $+$ $\ell_2\ell_3\ell_4d_1^2d_2d_3u_1u_3u_5$ $+$ $\ell_2\ell_3\ell_4\ell_5d_1^2d_2^2u_3u_4u_5^2$ $+$ $\ell_2\ell_3\ell_4\ell_5d_1^2d_2^2u_1u_3u_5^2$ \\
+10 & 6 & $\ell_3\ell_4\ell_5d_1^2d_2d_3u_2u_3u_6$ $+$ $\ell_3\ell_4\ell_5d_1^2d_2d_3u_2u_3u_4$ $+$ $\ell_3\ell_4\ell_5^2d_1^2d_2^2u_2u_3u_4u_5$ $+$ $\ell_1\ell_3\ell_5d_1^2d_2d_3u_2u_3u_6$ $+$ $\ell_1\ell_3\ell_5d_1^2d_2d_3u_2u_3u_4$ $+$ $\ell_1\ell_3\ell_5^2d_1^2d_2^2u_2u_3u_4u_5$ \\
+11 & 6 & $\ell_2\ell_3^2d_1^3d_4u_2u_3^2$ $+$ $\ell_2\ell_3^2\ell_6d_1^3d_3u_2u_3^2u_6$ $+$ $\ell_2\ell_3^2\ell_6d_1^3d_3u_2u_3^2u_4$ $+$ $\ell_2\ell_3^2\ell_4d_1^3d_3u_2u_3^2u_6$ $+$ $\ell_2\ell_3^2\ell_4d_1^3d_3u_2u_3^2u_4$ $+$ $\ell_2\ell_3^2\ell_4\ell_5d_1^3d_2u_2u_3^2u_4u_5$ \\
+12 & 5 & $\ell_2\ell_3d_1^2d_2d_4u_2u_3$ $+$ $\ell_2\ell_3\ell_6d_1^2d_2d_3u_2u_3u_6$ $+$ $\ell_2\ell_3\ell_6d_1^2d_2d_3u_2u_3u_4$ $+$ $\ell_2\ell_3\ell_4d_1^2d_2d_3u_2u_3u_6$ $+$ $\ell_2\ell_3\ell_4d_1^2d_2d_3u_2u_3u_4$ \\
+13 & 4 & $\ell_3\ell_4\ell_5d_1^2d_2d_3u_1u_2u_3$ $+$ $\ell_3\ell_4\ell_5^2d_1^2d_2^2u_1u_2u_3u_5$ $+$ $\ell_1\ell_3\ell_5d_1^2d_2d_3u_1u_2u_3$ $+$ $\ell_1\ell_3\ell_5^2d_1^2d_2^2u_1u_2u_3u_5$ \\
+14 & 4 & $\ell_1\ell_2\ell_3d_1^2d_2d_3u_3u_4u_5$ $+$ $\ell_1\ell_2\ell_3d_1^2d_2d_3u_1u_3u_5$ $+$ $\ell_1\ell_2\ell_3\ell_5d_1^2d_2^2u_3u_4u_5^2$ $+$ $\ell_1\ell_2\ell_3\ell_5d_1^2d_2^2u_1u_3u_5^2$ \\
+15 & 4 & $\ell_3\ell_4\ell_5d_1^2d_2d_3u_3u_4u_5$ $+$ $\ell_3\ell_4\ell_5d_1^2d_2d_3u_1u_3u_5$ $+$ $\ell_1\ell_3\ell_5d_1^2d_2d_3u_3u_4u_5$ $+$ $\ell_1\ell_3\ell_5d_1^2d_2d_3u_1u_3u_5$ \\
+16 & 3 & $\ell_2\ell_3^2\ell_6d_1^3d_3u_1u_2u_3^2$ $+$ $\ell_2\ell_3^2\ell_4d_1^3d_3u_1u_2u_3^2$ $+$ $\ell_2\ell_3^2\ell_4\ell_5d_1^3d_2u_1u_2u_3^2u_5$ \\
+17 & 3 & $\ell_1\ell_2\ell_3^2d_1^3d_3u_2u_3^2u_6$ $+$ $\ell_1\ell_2\ell_3^2d_1^3d_3u_2u_3^2u_4$ $+$ $\ell_1\ell_2\ell_3^2\ell_5d_1^3d_2u_2u_3^2u_4u_5$ \\
+18 & 3 & $\ell_3\ell_5d_1^2d_2d_4u_2u_3$ $+$ $\ell_3\ell_5\ell_6d_1^2d_2d_3u_2u_3u_6$ $+$ $\ell_3\ell_5\ell_6d_1^2d_2d_3u_2u_3u_4$ \\
+19 & 3 & $\ell_2\ell_3d_1^2d_2d_4u_3u_5$ $+$ $\ell_2\ell_3\ell_6d_1^2d_2d_3u_3u_5u_6$ $+$ $\ell_2\ell_3\ell_4d_1^2d_2d_3u_3u_5u_6$ \\
+20 & 3 & $\ell_3d_1^2d_3d_4u_3$ $+$ $\ell_3\ell_5d_1^2d_2d_4u_3u_5$ $+$ $\ell_3\ell_5\ell_6d_1^2d_2d_3u_3u_5u_6$ \\
+21 & 2 & $\ell_3\ell_4\ell_5^2d_1^2d_2^2u_1u_2^2u_3$ $+$ $\ell_1\ell_3\ell_5^2d_1^2d_2^2u_1u_2^2u_3$ \\
+22 & 2 & $\ell_1\ell_2^2\ell_3d_1^2d_2^2u_3u_4u_5^2$ $+$ $\ell_1\ell_2^2\ell_3d_1^2d_2^2u_1u_3u_5^2$ \\
+23 & 2 & $\ell_2\ell_3\ell_6d_1^2d_2d_3u_1u_2u_3$ $+$ $\ell_2\ell_3\ell_4d_1^2d_2d_3u_1u_2u_3$ \\
+24 & 2 & $\ell_1\ell_2\ell_3d_1^2d_2d_3u_2u_3u_6$ $+$ $\ell_1\ell_2\ell_3d_1^2d_2d_3u_2u_3u_4$ \\
+25 & 2 & $\ell_1\ell_2\ell_3^2d_1^3d_3u_1u_2u_3^2$ $+$ $\ell_1\ell_2\ell_3^2\ell_5d_1^3d_2u_1u_2u_3^2u_5$ \\
+26 & 1 & $\ell_3\ell_5\ell_6d_1^2d_2d_3u_1u_2u_3$ \\
+27 & 1 & $\ell_1\ell_2\ell_3d_1^2d_2d_3u_3u_5u_6$ \\
+28 & 1 & $\ell_1\ell_2^2\ell_3^3d_1^4u_1u_2^2u_3^3$ \\
+29 & 1 & $\ell_1\ell_2^2\ell_3^2d_1^3d_2u_2u_3^2u_4u_5$ \\
+30 & 1 & $\ell_2\ell_3^2\ell_4\ell_5d_1^3d_2u_1u_2^2u_3^2$ \\
+31 & 1 & $d_1d_2d_3d_4$ \\
+32 & 1 & $\ell_1\ell_2\ell_3^2\ell_5d_1^3d_2u_1u_2^2u_3^2$ \\
+33 & 1 & $\ell_1\ell_2^2\ell_3^2d_1^3d_2u_1u_2u_3^2u_5$ \\
+34 & 1 & $\ell_1\ell_2^2\ell_3d_1^2d_2^2u_2u_3u_4u_5$ \\
+35 & 1 & $\ell_2\ell_3\ell_4\ell_5d_1^2d_2^2u_1u_2^2u_3$ \\
+36 & 1 & $\ell_2\ell_3\ell_4\ell_5d_1^2d_2^2u_2u_3u_4u_5$ \\
+37 & 1 & $\ell_2\ell_3\ell_4\ell_5d_1^2d_2^2u_1u_2u_3u_5$ \\
+38 & 1 & $\ell_1\ell_2\ell_3\ell_5d_1^2d_2^2u_2u_3u_4u_5$ \\
+39 & 1 & $\ell_1\ell_2^2\ell_3^2d_1^3d_2u_1u_2^2u_3^2$ \\
+40 & 1 & $\ell_1\ell_2^2\ell_3d_1^2d_2^2u_1u_2^2u_3$ \\
+41 & 1 & $\ell_1\ell_2\ell_3\ell_5d_1^2d_2^2u_1u_2^2u_3$ \\
+42 & 1 & $\ell_1\ell_2^2\ell_3d_1^2d_2^2u_1u_2u_3u_5$ \\
+43 & 1 & $\ell_1\ell_2\ell_5d_1d_2^3u_1u_2u_5$ \\
+44 & 1 & $\ell_1\ell_2\ell_3d_1^2d_2d_3u_1u_2u_3$ \\
+45 & 1 & $\ell_1\ell_2\ell_3\ell_5d_1^2d_2^2u_1u_2u_3u_5$ \\
+\end{longtable}
+}
 
 \begin{thebibliography}{9}
 
@@ -547,7 +657,7 @@ Linear Algebra Appl.\ \textbf{328} (2001), 203-222.
 
 \bibitem{Dwelle2007}
 K.~B.~Dwelle,
-\emph{Hadamard products of totally nonnegative matrices},
+\emph{Some Results on Hadamard Closure and Variation Diminishing Properties of Totally Nonnegative Matrices},
 Ph.D.\ dissertation, Purdue University, West Lafayette, IN, 2007.
 
 \bibitem{FJ2011}
@@ -555,10 +665,20 @@ S.~M.~Fallat and C.~R.~Johnson,
 \emph{Totally Nonnegative Matrices},
 Princeton Series in Applied Mathematics, Princeton University Press, Princeton, NJ, 2011.
 
+\bibitem{GarloffWagner1996}
+J.~Garloff and D.~G.~Wagner,
+\emph{Hadamard products of stable polynomials are stable},
+J.\ Math.\ Anal.\ Appl.\ \textbf{202} (1996), 797-809.
+
 \bibitem{GascaPena1992}
 M.~Gasca and J.~M.~Pe\~{n}a,
 \emph{Total positivity and Neville elimination},
 Linear Algebra Appl.\ \textbf{165} (1992), 25-44.
+
+\bibitem{Markham1970}
+T.~L.~Markham,
+\emph{A semigroup of totally nonnegative matrices},
+Linear Algebra Appl.\ \textbf{3} (1970), 157-164.
 
 \bibitem{Whitney1952}
 A.~M.~Whitney,

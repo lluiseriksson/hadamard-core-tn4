@@ -246,6 +246,14 @@ def verify_dblock_inequality():
     coeffs = [int(c) for _, c in poly.terms()]
     assert len(coeffs) == 19, f"Expected 19 terms, got {len(coeffs)}"
     assert all(c == 1 for c in coeffs), "Non-unit coefficient in D_block!"
+    dblock_factored = d[0] * d[1] * (
+        d[0] * d[2] * l[1] * l[2] * u[1] * u[2] * (l[3] + l[5]) * (u[3] + u[5])
+        + d[0] * d[3] * l[1] * l[2] * u[1] * u[2]
+        + d[1] * d[2] * (l[1] * l[3] + l[1] * l[5] + l[4] * l[5]) * (u[1] * u[3] + u[1] * u[5] + u[4] * u[5])
+        + d[1] * d[3] * (l[1] + l[4]) * (u[1] + u[4])
+        + d[2] * d[3]
+    )
+    assert sp.expand(dblock - dblock_factored) == 0, "Factored 19-term D_block mismatch!"
     assert sp.expand(m([0, 1], [0, 1]) - d[0] * d[1]) == 0
     assert sp.expand(m([0, 1], [2, 3]) - d[0] * d[1] * U4.extract([0, 1], [2, 3]).det()) == 0
     assert sp.expand(m([2, 3], [0, 1]) - d[0] * d[1] * L4.extract([2, 3], [0, 1]).det()) == 0
@@ -466,6 +474,13 @@ def verify_minimality_and_redundancy():
 
     assert det4_int(had(w7, T4)) == -2
     assert det4_int(had(w8, transp(T4))) == -2
+    assert sorted({w7[r0][c0] * w7[r1][c1] - w7[r0][c1] * w7[r1][c0] for r0, r1 in C2_4 for c0, c1 in C2_4}) == [0, 1, 2, 4]
+    assert sorted({det3_int([[w7[r][c] for c in cs] for r in rs]) for rs in C3_4 for cs in C3_4}) == [0, 1, 2]
+    assert det4_int(w7) == 1
+    for rs in C3_4:
+        for cs in C3_4:
+            sub = [[w7[r][c] for c in cs] for r in rs]
+            assert det3_int(had(sub, W3)) >= 0 and det3_int(had(sub, W3T)) >= 0
 
     tn01 = []
     for bits in range(1 << 16):
@@ -525,6 +540,36 @@ def verify_minimality_and_redundancy():
     t8_mats = {tuple(tuple(r) for r in M) for _, M in T8}
     assert sol_mats == t8_mats, "Unique size-8 cover does not equal T8!"
 
+    # Global classification of ALL size-8 subsets of ALL 2,011 {0,1}-TN matrices covering all 34 bits:
+    mat_mask = {}
+    for m, ml in mask_to_mats.items():
+        for M in ml:
+            mat_mask[tuple(tuple(r) for r in M)] = m
+    buckets6 = [[tuple(tuple(r) for r in M) for M in tn01 if not is_tn4_int(had(A, M))] for _, A in witnesses[:6]]
+    m_t4_pair = mat_mask[tuple(tuple(r) for r in T4)] | mat_mask[tuple(tuple(r) for r in transp(T4))]
+    global_sols = []
+    for combo in itertools.product(*buckets6):
+        um = m_t4_pair
+        for Mt in combo:
+            um |= mat_mask[Mt]
+        if um == target34:
+            global_sols.append(combo)
+    assert len(global_sols) == 81, f"Expected 81 global size-8 covers, got {len(global_sols)}"
+    t1_t = tuple(tuple(r) for r in T1)
+    t1t_t = tuple(tuple(r) for r in transp(T1))
+    t2_t = tuple(tuple(r) for r in T2)
+    t2t_t = tuple(tuple(r) for r in transp(T2))
+    assert {s[0] for s in global_sols} == {t1t_t}
+    assert {s[1] for s in global_sols} == {t1_t}
+    assert len({s[2] for s in global_sols}) == 9
+    assert len({s[3] for s in global_sols}) == 9
+    assert {s[4] for s in global_sols} == {t2_t}
+    assert {s[5] for s in global_sols} == {t2t_t}
+    for Mt in {s[2] for s in global_sols}:
+        assert all(Mt[i][j] <= T3[i][j] for i in range(4) for j in range(4))
+    for Mt in {s[3] for s in global_sols}:
+        assert all(Mt[i][j] <= transp(T3)[i][j] for i in range(4) for j in range(4))
+
     A = sp.Matrix(4, 4, lambda i, j: sp.Symbol(f"a{i+1}{j+1}"))
     detM = lambda W: sp.expand(sp.Matrix(4, 4, lambda r, c: A[r, c] * W[r][c]).det())
     det3sub = lambda rs, cs, W3m=None: sp.expand(
@@ -565,14 +610,29 @@ def verify_gaussian_threshold():
     f_T2_val = 1 - 2 * u_b - u_b**2 + u_b**3 + u_b**4 + u_b**5
     assert f_T2_val == Fraction(19533208088107, 10**15) > 0
 
+    u_sym = r**2
+    qs_gauss = [
+        1 - u_sym - u_sym**2,
+        1 - u_sym - u_sym**3,
+        1 - u_sym**2 - u_sym**3,
+        1 - u_sym**2 - u_sym**4 - u_sym**6,
+        1 + u_sym - u_sym**2 - u_sym**3 - u_sym**4,
+        1 - u_sym + u_sym**2 - u_sym**3 - u_sym**5,
+    ]
     r_star = sp.real_roots(r**3 + r - 1)[0]
     for rs in C3_4:
         for cs in C3_4:
             S = G4.extract(list(rs), list(cs))
             for W3m in (W3, W3T):
-                p = sp.Poly(sp.Matrix(3, 3, lambda i, j: S[i, j] * W3m[i][j]).det(), r)
-                if p.is_zero:
-                    continue
+                expr = sp.expand(sp.Matrix(3, 3, lambda i, j: S[i, j] * W3m[i][j]).det())
+                matched_q = any(
+                    sp.expand(expr - r**k * (1 - u_sym) * ((1 + u_sym) ** eps) * qv) == 0
+                    for qv in qs_gauss
+                    for k in range(4)
+                    for eps in (0, 1)
+                )
+                assert matched_q, f"3x3 Gaussian poly unmatched at {rs}x{cs}!"
+                p = sp.Poly(expr, r)
                 assert p.eval(sp.Rational(1, 2)) > 0
                 rts = [rt for rt in sp.real_roots(p) if 0 < rt < 1]
                 for rt in rts:
